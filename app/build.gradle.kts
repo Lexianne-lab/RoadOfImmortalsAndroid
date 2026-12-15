@@ -11,8 +11,8 @@ android {
         applicationId = "com.csugamee.roadofimmortals"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "2.1.1a"
+        versionCode = 2
+        versionName = "2.1.1f"
     }
 
     buildTypes {
