@@ -60,14 +60,7 @@
 
 ---
 
-## 🛠️ Building the APK via GitHub Actions
-
-This repository includes an automated CI/CD workflow (`.github/workflows/build-apk.yml`) that compiles a fresh Android `.apk` every time changes are pushed to `main`:
-
-1. Update your HTML game file (`index.html`) and commit the changes.
-2. Navigate to the **Actions** tab → **Build Android APK**.
-3. Once the workflow finishes with a green checkmark ✅, download **`RoadOfImmortals-debug-apk`** from the **Artifacts** section.
-4. *(Tip)* Always export a **Backup Save Code** under **Data / Save** before uninstalling an older debug APK!
+* **This is still under development. Be a contributor!**
 
 ---
 
