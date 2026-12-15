@@ -24,10 +24,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Prepare Android Project and Build APK
+      - name: Prepare Resources and Build APK
         run: |
           mkdir -p app/src/main/java/com/csugamee/roadofimmortals
           mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/values
 
           if [ -f "app/src/main/assets/index.html" ]; then
             echo "Found app/src/main/assets/index.html"
@@ -40,27 +41,83 @@ jobs:
             if [ -n "$FIRST_HTML" ]; then
               cp "$FIRST_HTML" "app/src/main/assets/index.html"
             else
-              echo "ERROR: No HTML file found. Upload index.html or gemini-code-1797329161775.html to the main repo folder."
-              ls -la
+              echo "ERROR: No HTML file found in repository."
               exit 1
             fi
           fi
 
+          if [ ! -f "app/src/main/res/values/strings.xml" ]; then
+            cat << 'EOF' > app/src/main/res/values/strings.xml
+          <resources>
+              <string name="app_name">Road of Immortals</string>
+          </resources>
+          EOF
+          fi
+
+          if [ ! -f "app/src/main/res/values/colors.xml" ]; then
+            cat << 'EOF' > app/src/main/res/values/colors.xml
+          <resources>
+              <color name="bg_dark">#050505</color>
+              <color name="accent_cyan">#66FCF1</color>
+              <color name="panel_border">#45A29E</color>
+          </resources>
+          EOF
+          fi
+
+          if [ ! -f "app/src/main/res/values/themes.xml" ]; then
+            cat << 'EOF' > app/src/main/res/values/themes.xml
+          <resources>
+              <style name="Theme.RoadOfImmortals" parent="Theme.AppCompat.NoActionBar">
+                  <item name="android:windowBackground">@color/bg_dark</item>
+                  <item name="android:statusBarColor">@color/bg_dark</item>
+                  <item name="android:navigationBarColor">@color/bg_dark</item>
+                  <item name="colorAccent">@color/accent_cyan</item>
+              </style>
+          </resources>
+          EOF
+          fi
+
+          if [ ! -f "app/src/main/res/mipmap-mdpi/ic_launcher.png" ]; then
+            python3 - << 'PYEOF'
+          import os, struct, zlib
+
+          def write_png(path, size):
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              raw = bytearray()
+              b = max(2, size // 16)
+              for y in range(size):
+                  raw.append(0)
+                  for x in range(size):
+                      if x < b or x >= size - b or y < b or y >= size - b:
+                          raw.extend((102, 252, 241, 255))
+                      elif abs(x - size // 2) + abs(y - size // 2) < size // 3:
+                          raw.extend((69, 162, 158, 255))
+                      else:
+                          raw.extend((13, 13, 18, 255))
+              def chunk(tag, data):
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+              png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(raw))) + chunk(b"IEND", b"")
+              with open(path, "wb") as f:
+                  f.write(png)
+
+          for folder, sz in [("mipmap-mdpi", 48), ("mipmap-hdpi", 72), ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144), ("mipmap-xxxhdpi", 192)]:
+              write_png(f"app/src/main/res/{folder}/ic_launcher.png", sz)
+          PYEOF
+          fi
+
           if [ ! -f "app/src/main/AndroidManifest.xml" ]; then
-            if [ -f "AndroidManifest.xml" ]; then
-              cp "AndroidManifest.xml" "app/src/main/AndroidManifest.xml"
-            else
-              cat << 'EOF' > app/src/main/AndroidManifest.xml
+            cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <application
                   android:allowBackup="true"
-                  android:icon="@android:drawable/sym_def_app_icon"
-                  android:label="Road of Immortals"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher"
+                  android:label="@string/app_name"
                   android:supportsRtl="true"
-                  android:theme="@style/Theme.AppCompat.NoActionBar"
+                  android:theme="@style/Theme.RoadOfImmortals"
                   android:usesCleartextTraffic="false">
                   <activity
                       android:name=".MainActivity"
@@ -75,14 +132,10 @@ jobs:
               </application>
           </manifest>
           EOF
-            fi
           fi
 
           if [ ! -f "app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt" ]; then
-            if [ -f "MainActivity.kt" ]; then
-              cp "MainActivity.kt" "app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt"
-            else
-              cat << 'EOF' > app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt
+            cat << 'EOF' > app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt
           package com.csugamee.roadofimmortals
 
           import android.annotation.SuppressLint
@@ -161,7 +214,6 @@ jobs:
               }
           }
           EOF
-            fi
           fi
 
           gradle assembleDebug --stacktrace
