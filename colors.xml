@@ -1,0 +1,5 @@
+<resources>
+    <color name="bg_dark">#050505</color>
+    <color name="accent_cyan">#66FCF1</color>
+    <color name="panel_border">#45A29E</color>
+</resources>
