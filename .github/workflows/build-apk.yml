@@ -24,8 +24,147 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Prepare Android Project and Build APK
+        run: |
+          mkdir -p app/src/main/java/com/csugamee/roadofimmortals
+          mkdir -p app/src/main/assets
+
+          if [ -f "app/src/main/assets/index.html" ]; then
+            echo "Found app/src/main/assets/index.html"
+          elif [ -f "index.html" ]; then
+            cp "index.html" "app/src/main/assets/index.html"
+          elif [ -f "gemini-code-1797329161775.html" ]; then
+            cp "gemini-code-1797329161775.html" "app/src/main/assets/index.html"
+          else
+            FIRST_HTML=$(find . -maxdepth 2 -name "*.html" | head -n 1)
+            if [ -n "$FIRST_HTML" ]; then
+              cp "$FIRST_HTML" "app/src/main/assets/index.html"
+            else
+              echo "ERROR: No HTML file found. Upload index.html or gemini-code-1797329161775.html to the main repo folder."
+              ls -la
+              exit 1
+            fi
+          fi
+
+          if [ ! -f "app/src/main/AndroidManifest.xml" ]; then
+            if [ -f "AndroidManifest.xml" ]; then
+              cp "AndroidManifest.xml" "app/src/main/AndroidManifest.xml"
+            else
+              cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <application
+                  android:allowBackup="true"
+                  android:icon="@android:drawable/sym_def_app_icon"
+                  android:label="Road of Immortals"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.NoActionBar"
+                  android:usesCleartextTraffic="false">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+            fi
+          fi
+
+          if [ ! -f "app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt" ]; then
+            if [ -f "MainActivity.kt" ]; then
+              cp "MainActivity.kt" "app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt"
+            else
+              cat << 'EOF' > app/src/main/java/com/csugamee/roadofimmortals/MainActivity.kt
+          package com.csugamee.roadofimmortals
+
+          import android.annotation.SuppressLint
+          import android.graphics.Color
+          import android.os.Bundle
+          import android.webkit.WebChromeClient
+          import android.webkit.WebSettings
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import android.widget.Toast
+          import androidx.activity.OnBackPressedCallback
+          import androidx.appcompat.app.AppCompatActivity
+
+          class MainActivity : AppCompatActivity() {
+              private lateinit var webView: WebView
+              private var lastBackPressedTime: Long = 0
+
+              @SuppressLint("SetJavaScriptEnabled")
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  webView = WebView(this).apply {
+                      setBackgroundColor(Color.parseColor("#050505"))
+                      settings.apply {
+                          javaScriptEnabled = true
+                          domStorageEnabled = true
+                          databaseEnabled = true
+                          allowFileAccess = true
+                          allowContentAccess = true
+                          useWideViewPort = true
+                          loadWithOverviewMode = true
+                          builtInZoomControls = false
+                          displayZoomControls = false
+                          cacheMode = WebSettings.LOAD_DEFAULT
+                          mediaPlaybackRequiresUserGesture = false
+                      }
+                      webChromeClient = WebChromeClient()
+                      webViewClient = WebViewClient()
+                  }
+                  setContentView(webView)
+
+                  if (savedInstanceState != null) {
+                      webView.restoreState(savedInstanceState)
+                  } else {
+                      webView.loadUrl("file:///android_asset/index.html")
+                  }
+
+                  onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+                      override fun handleOnBackPressed() {
+                          if (webView.canGoBack()) {
+                              webView.goBack()
+                          } else {
+                              val now = System.currentTimeMillis()
+                              if (now - lastBackPressedTime < 2000) {
+                                  finish()
+                              } else {
+                                  lastBackPressedTime = now
+                                  Toast.makeText(
+                                      this@MainActivity,
+                                      "Press Back again to exit Road of Immortals",
+                                      Toast.LENGTH_SHORT
+                                  ).show()
+                              }
+                          }
+                      }
+                  })
+              }
+
+              override fun onSaveInstanceState(outState: Bundle) {
+                  super.onSaveInstanceState(outState)
+                  webView.saveState(outState)
+              }
+
+              override fun onDestroy() {
+                  webView.destroy()
+                  super.onDestroy()
+              }
+          }
+          EOF
+            fi
+          fi
+
+          gradle assembleDebug --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
