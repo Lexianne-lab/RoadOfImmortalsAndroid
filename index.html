@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Road of Immortals V2.2.1 - Android APK Ready</title>
+    <title>Road of Immortals V2.3-EXP</title>
     <style>
-        /* ANDROID BLACK CARBON & PLATINUM THEME */
+        /* ANDROID NEON VIOLET & CARBON THEME (100% OFFLINE APK READY) */
         :root {
-            --bg-color: #050505;
-            --panel-bg: rgba(15, 15, 20, 0.96);
-            --panel-border: #2a2a32;
-            --text-main: #d3d3d3;
-            --highlight: #66fcf1;
-            --btn-bg: #161820;
-            --danger: #ff3b3b;
-            --ssr-glow: #ffd700;
-            --sr-glow: #a855f7;
-            --r-glow: #3b82f6;
-            --default-glow: #22c55e;
+            --bg-dark: #07080d;
+            --surface: #11131c;
+            --surface-2: #181b28;
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #8A00C4;
+            --accent-2: #b538eb;
+            --accent-text: #d57aff;
+            --text: #eef2ff;
+            --muted: #8b93a7;
+            --danger: #ff4757;
+            --success: #2ed573;
+            /* CARD RARITY COLORS (UNTOUCHED) */
+            --ssr: #ffd700;
+            --sr: #c084fc;
+            --r: #60a5fa;
+            --def: #4ade80;
         }
 
         * {
@@ -29,82 +34,108 @@
         html, body {
             margin: 0;
             padding: 0;
-            width: 100vw;
+            width: 100%;
+            height: 100vh;
             height: 100dvh;
-            overflow: hidden; /* STRICT NO-SCROLL VIEWPORT */
-            font-family: 'Roboto', 'Segoe UI', Tahoma, sans-serif;
-            background-color: var(--bg-color);
-            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
-            color: var(--text-main);
+            overflow: hidden;
+            overscroll-behavior: none;
+            touch-action: manipulation;
+            font-family: -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(138, 0, 196, 0.16), transparent 42%),
+                radial-gradient(circle at 85% 90%, rgba(138, 0, 196, 0.14), transparent 42%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+            color: var(--text);
             display: flex;
             flex-direction: column;
         }
 
-        h1, h2, h3 {
-            color: var(--highlight);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 0;
-        }
-
-        /* ANDROID TOP APP BAR */
+        /* ANDROID TOP HUD (SAFE-AREA AWARE) */
         header {
             flex-shrink: 0;
-            height: 52px;
-            padding: 0 10px;
-            background: linear-gradient(180deg, #0d0e12 0%, #050507 100%);
-            border-bottom: 1px solid #222;
+            min-height: 54px;
+            padding: env(safe-area-inset-top, 0px) 12px 0 12px;
+            background: rgba(11, 13, 20, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(138, 0, 196, 0.35);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            z-index: 10;
         }
 
-        .app-title-wrap {
+        .hud-brand {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            gap: 8px;
             min-width: 0;
         }
-        .app-title {
-            font-size: 0.85rem;
+        .hud-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
             font-weight: 900;
-            color: var(--highlight);
-            letter-spacing: 1px;
-            white-space: nowrap;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(138, 0, 196, 0.55);
         }
-        .app-user {
-            font-size: 0.65rem;
-            color: #999;
+        .hud-meta { min-width: 0; }
+        .hud-user {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .hud-sub {
+            font-size: 0.62rem;
+            color: var(--accent-text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .save-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
 
-        .top-stats {
+        .hud-pills {
             display: flex;
             gap: 6px;
             flex-shrink: 0;
         }
-        .stat-badge {
-            background: #12131a;
-            padding: 4px 8px;
-            border-radius: 12px;
-            border: 1px solid #2d2f3a;
-            font-weight: 700;
-            font-size: 0.72rem;
+        .pill {
+            background: var(--surface-2);
+            border: 1px solid rgba(138, 0, 196, 0.35);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 4px;
         }
 
-        /* MAIN APP VIEWPORT (LOCKED) */
-        .container {
+        /* MAIN LOCKED STAGE */
+        main {
             flex: 1;
             min-height: 0;
             width: 100%;
-            max-width: 600px;
+            max-width: 560px;
             margin: 0 auto;
-            padding: 8px;
+            padding: 10px 10px 8px 10px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -115,108 +146,109 @@
             flex: 1;
             min-height: 0;
             flex-direction: column;
-            animation: fadeIn 0.2s ease;
+            gap: 8px;
+            animation: slideUp 0.18s ease-out;
         }
-        .page.active {
-            display: flex;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+        .page.active { display: flex; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .panel {
-            background: var(--panel-bg);
-            border: 1px solid var(--panel-border);
+        .card-panel {
+            background: rgba(17, 19, 28, 0.9);
+            border: 1px solid rgba(138, 0, 196, 0.25);
+            border-radius: 14px;
             padding: 10px;
-            border-radius: 10px;
             flex: 1;
             min-height: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
-        .panel-header {
+        .section-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
             flex-shrink: 0;
+            gap: 6px;
         }
-        .panel-header h2 {
-            font-size: 0.9rem;
-        }
-
-        /* COMPACT ANDROID BUTTONS */
-        button {
-            background: var(--btn-bg);
-            color: var(--highlight);
-            border: 1px solid #333;
-            padding: 7px 12px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.75rem;
+        .section-head h2 {
+            margin: 0;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
-            border-radius: 6px;
-            transition: background 0.15s, transform 0.1s;
-            letter-spacing: 0.5px;
-        }
-        button:active { transform: scale(0.95); }
-        button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-            border-color: #222;
-            color: #666;
-        }
-        .btn-primary {
-            background: var(--highlight);
-            color: #000;
-            border-color: var(--highlight);
-        }
-        .btn-danger {
-            background: #3a0909;
-            color: #ff6b6b;
-            border-color: var(--danger);
+            color: #fff;
+            white-space: nowrap;
         }
 
-        /* ANDROID BOTTOM NAVIGATION BAR */
-        nav {
+        /* SEGMENTED SUB-TABS */
+        .seg-tabs {
+            display: flex;
+            background: var(--surface);
+            border: 1px solid rgba(138, 0, 196, 0.25);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
             flex-shrink: 0;
-            height: 58px;
-            background: #0b0c10;
-            border-top: 1px solid #222;
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            padding: 2px;
-            gap: 2px;
         }
-        nav button {
+        .seg-tabs button {
+            flex: 1;
             background: transparent;
             border: none;
-            border-radius: 6px;
-            padding: 4px 1px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            color: #777;
-            font-size: 0.52rem;
-            letter-spacing: 0;
-            text-transform: none;
+            color: var(--muted);
+            padding: 7px 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border-radius: 7px;
+            text-transform: uppercase;
         }
-        nav button .nav-icon {
-            font-size: 1.05rem;
-            line-height: 1;
-        }
-        nav button.nav-active {
-            background: rgba(102, 252, 241, 0.12);
-            color: var(--highlight);
+        .seg-tabs button.seg-active {
+            background: linear-gradient(135deg, rgba(138, 0, 196, 0.35), rgba(181, 56, 235, 0.25));
+            color: #fff;
+            box-shadow: inset 0 0 0 1px var(--accent);
         }
 
-        /* SCROLLABLE INTERNAL LISTS */
+        .subview {
+            display: none;
+            flex: 1;
+            min-height: 0;
+            flex-direction: column;
+        }
+        .subview.active { display: flex; }
+
+        /* BUTTONS */
+        button {
+            background: var(--surface-2);
+            color: #fff;
+            border: 1px solid rgba(138, 0, 196, 0.3);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.15s;
+        }
+        button:active { transform: scale(0.96); }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border: none;
+            font-weight: 900;
+            box-shadow: 0 2px 10px rgba(138, 0, 196, 0.4);
+        }
+        .btn-danger {
+            background: rgba(255, 71, 87, 0.16);
+            color: #ff6b7a;
+            border-color: rgba(255, 71, 87, 0.4);
+        }
+        .btn-sm { padding: 5px 8px; font-size: 0.64rem; border-radius: 8px; white-space: nowrap; }
+
+        /* INTERNAL SCROLL AREA */
         .scroll-area {
             flex: 1;
             min-height: 0;
@@ -225,317 +257,372 @@
             padding-right: 2px;
         }
         .scroll-area::-webkit-scrollbar { width: 3px; }
-        .scroll-area::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(138, 0, 196, 0.4); border-radius: 4px; }
 
-        /* PLAYER CARDS & RARITY COLORS */
+        /* FULL-ART CHARACTER CARDS */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-            gap: 6px;
-            padding: 4px 0;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 2px 0 6px 0;
         }
         .player-card {
-            background: #0d0e14;
-            border-radius: 7px;
-            padding: 5px;
-            text-align: center;
             position: relative;
+            aspect-ratio: 3 / 4.2;
+            border-radius: 11px;
             overflow: hidden;
             border: 2px solid #444;
+            background: #0d0f18;
             cursor: pointer;
-            height: 118px;
             display: flex;
             flex-direction: column;
+            justify-content: flex-end;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+        .card-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+        }
+        .card-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.05) 38%, rgba(5,7,14,0.88) 78%, rgba(5,7,14,0.98) 100%);
+            z-index: 2;
+        }
+        .card-top {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            display: flex;
             justify-content: space-between;
+            align-items: center;
+            z-index: 3;
         }
         .card-ovr {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 900;
-            background: rgba(0, 0, 0, 0.85);
-            padding: 1px 4px;
-            border-radius: 3px;
-            color: #fff;
+            padding: 1px 5px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+            line-height: 1.2;
         }
         .card-role {
-            position: absolute;
-            top: 3px;
-            right: 3px;
-            font-size: 0.55rem;
-            font-weight: 700;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 1px 4px;
-            border-radius: 3px;
-            color: #ddd;
-        }
-        .card-img-wrapper {
-            flex-grow: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 12px;
-        }
-        .card-img-wrapper img { height: 38px; }
-        .card-name {
+            font-size: 0.54rem;
             font-weight: 800;
-            font-size: 0.72rem;
+            padding: 2px 5px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.72);
+            color: #e2e8f0;
+            text-transform: uppercase;
+        }
+        .card-info {
+            position: relative;
+            z-index: 3;
+            padding: 5px 5px 6px 5px;
+            text-align: center;
+        }
+        .card-rarity-tag {
+            display: inline-block;
+            font-size: 0.48rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .card-name {
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: #fff;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: #fff;
+            text-shadow: 0 1px 3px #000;
         }
         .card-team {
             font-size: 0.52rem;
-            color: #ccc;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             text-transform: uppercase;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .card-title {
-            font-size: 0.5rem;
-            font-style: italic;
-            color: #aaa;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
-        /* RARITY STYLES */
+        /* RARITY FRAMES & GLOWS (UNTOUCHED) */
         .rarity-ssr {
-            border-color: var(--ssr-glow) !important;
-            background: linear-gradient(155deg, #423508 0%, #1a1505 55%, #5c480a 100%) !important;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.45), inset 0 0 8px rgba(255, 215, 0, 0.2);
+            border-color: var(--ssr);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
         }
-        .rarity-ssr .card-ovr { color: var(--ssr-glow); }
+        .rarity-ssr .card-ovr { color: var(--ssr); border: 1px solid rgba(255, 215, 0, 0.4); }
+        .rarity-ssr .card-rarity-tag { background: var(--ssr); color: #000; }
+        .rarity-ssr::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 30%, rgba(255,215,0,0.22) 50%, transparent 70%);
+            z-index: 4;
+            pointer-events: none;
+        }
 
         .rarity-sr {
-            border-color: var(--sr-glow) !important;
-            background: linear-gradient(155deg, #2e1065 0%, #13072e 60%, #4c1d95 100%) !important;
-            box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+            border-color: var(--sr);
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
         }
-        .rarity-sr .card-ovr { color: #d8b4fe; }
+        .rarity-sr .card-ovr { color: var(--sr); }
+        .rarity-sr .card-rarity-tag { background: var(--sr); color: #0b0514; }
 
         .rarity-r {
-            border-color: var(--r-glow) !important;
-            background: linear-gradient(155deg, #172554 0%, #0b132b 60%, #1e3a8a 100%) !important;
-            box-shadow: 0 0 6px rgba(59, 130, 246, 0.35);
+            border-color: var(--r);
+            box-shadow: 0 0 8px rgba(96, 165, 250, 0.3);
         }
-        .rarity-r .card-ovr { color: #93c5fd; }
+        .rarity-r .card-ovr { color: var(--r); }
+        .rarity-r .card-rarity-tag { background: var(--r); color: #041024; }
 
         .rarity-default {
-            border-color: var(--default-glow) !important;
-            background: linear-gradient(155deg, #0a2614 0%, #09130d 60%, #143d22 100%) !important;
+            border-color: var(--def);
         }
-        .rarity-default .card-ovr { color: #86efac; }
+        .rarity-default .card-ovr { color: var(--def); }
+        .rarity-default .card-rarity-tag { background: rgba(74, 222, 128, 0.25); color: var(--def); }
 
-        /* ROSTER MOBILE LAYOUT */
+        /* SCOUT BANNER */
+        .banner-hero {
+            background: linear-gradient(135deg, #1b0b2e 0%, #0d111d 60%, #26093d 100%);
+            border: 1px solid rgba(138, 0, 196, 0.45);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .banner-title { font-size: 0.88rem; font-weight: 900; color: #fff; }
+        .banner-sub { font-size: 0.64rem; color: var(--ssr); font-weight: 700; margin-top: 2px; }
+
+        /* ROSTER MAIN FIVE STRIP */
         .main-five-strip {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 4px;
+            gap: 5px;
             margin-bottom: 8px;
             flex-shrink: 0;
         }
         .role-slot {
-            border: 1px dashed #333;
-            border-radius: 6px;
+            background: rgba(10, 12, 18, 0.8);
+            border: 1px dashed rgba(138, 0, 196, 0.35);
+            border-radius: 9px;
             padding: 3px;
-            background: #08090d;
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 102px;
+            min-height: 98px;
         }
         .role-slot-label {
-            font-size: 0.55rem;
-            color: var(--highlight);
-            font-weight: 700;
-            margin-bottom: 2px;
+            font-size: 0.54rem;
+            font-weight: 800;
+            color: var(--accent-text);
+            margin-bottom: 3px;
+            text-transform: uppercase;
         }
         .role-slot .player-card {
             width: 100%;
-            height: 86px;
-            padding: 3px;
+            aspect-ratio: 3 / 4;
+            border-radius: 7px;
         }
-        .role-slot .card-img-wrapper img { height: 24px; }
-        .role-slot .card-ovr { font-size: 0.6rem; padding: 0 3px; }
-        .role-slot .card-role, .role-slot .card-title { display: none; }
-        .role-slot .card-name { font-size: 0.6rem; }
-        .role-slot .card-team { font-size: 0.45rem; }
+        .role-slot .card-ovr { font-size: 0.58rem; padding: 0 3px; }
+        .role-slot .card-role, .role-slot .card-rarity-tag, .role-slot .card-team { display: none; }
+        .role-slot .card-name { font-size: 0.58rem; }
+        .role-slot .card-info { padding: 2px; }
 
-        /* SCRIMS MOBILE LAYOUT */
-        .scrim-controls {
+        /* SCRIMS */
+        .scrim-bar { display: flex; gap: 5px; margin-bottom: 6px; flex-shrink: 0; }
+        .scrim-bar select {
+            flex: 1; min-width: 0; background: var(--surface); color: #fff;
+            border: 1px solid rgba(138, 0, 196, 0.35); border-radius: 9px; padding: 7px 6px; font-size: 0.72rem;
+        }
+        .series-board {
             display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid rgba(138, 0, 196, 0.3);
+            border-radius: 9px;
+            padding: 5px 10px;
+            margin-bottom: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
             flex-shrink: 0;
         }
-        .scrim-controls select {
-            flex: 1;
-            min-width: 0;
-            background: #000;
-            color: #fff;
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 6px;
-            font-size: 0.72rem;
-        }
-        .scrims-body {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .minimap-container {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto;
-            flex-shrink: 0;
-            border: 2px solid #333;
-            border-radius: 8px;
-            background: #0a0f0d;
-            overflow: hidden;
+        .minimap-wrap {
+            width: 132px; height: 132px; margin: 0 auto 6px auto; flex-shrink: 0;
+            border: 2px solid rgba(138, 0, 196, 0.5); border-radius: 12px;
+            background: #0d0814; overflow: hidden;
         }
         #minimap { width: 100%; height: 100%; display: block; }
         .match-log {
-            flex: 1;
-            min-height: 0;
-            overflow-y: auto;
-            background: #050507;
-            border: 1px solid #222;
-            padding: 8px;
-            font-family: 'Consolas', monospace;
-            font-size: 0.72rem;
-            border-radius: 6px;
-            line-height: 1.4;
+            flex: 1; min-height: 0; overflow-y: auto;
+            background: #08090f; border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px;
+            font-family: ui-monospace, 'Consolas', monospace;
+            font-size: 0.7rem; line-height: 1.42;
         }
-        .log-entry { margin-bottom: 5px; border-bottom: 1px dashed #1a1a1a; padding-bottom: 4px; }
-        .log-bad { color: var(--danger); font-weight: bold; }
-        .log-good { color: var(--highlight); font-weight: bold; }
+        .log-entry { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+        .log-good { color: var(--accent-text); font-weight: 700; }
+        .log-bad { color: var(--danger); font-weight: 700; }
+        .log-phase-header { color: #ffd700; font-weight: 900; padding: 5px 0 2px 0; }
 
-        /* TETRIS / GRIND MOBILE LAYOUT */
-        .tetris-wrap {
-            flex: 1;
-            min-height: 0;
+        /* LIST ITEMS (MISSIONS, BETS, ASSETS) */
+        .list-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            margin-bottom: 7px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            align-items: center;
+            gap: 8px;
         }
-        .tetris-stats {
+        .list-card h4 { margin: 0 0 2px 0; font-size: 0.78rem; color: #fff; }
+        .list-card p { margin: 0; font-size: 0.64rem; color: var(--muted); }
+
+        .asset-row {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            width: 100%;
-            font-size: 0.75rem;
-            font-weight: bold;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 8px;
+            margin-bottom: 6px;
+        }
+        .asset-thumb {
+            width: 36px;
+            height: 44px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: #000;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .asset-meta { flex: 1; min-width: 0; }
+        .asset-name { font-size: 0.75rem; font-weight: 800; color: #fff; }
+        .asset-path { font-size: 0.58rem; color: var(--muted); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge {
+            font-size: 0.55rem; font-weight: 800; padding: 2px 6px;
+            border-radius: 6px; text-transform: uppercase;
+        }
+        .badge-ok { background: rgba(46, 213, 115, 0.2); color: var(--success); }
+        .badge-custom { background: rgba(138, 0, 196, 0.28); color: var(--accent-text); }
+        .badge-svg { background: rgba(255, 215, 0, 0.16); color: var(--ssr); }
+
+        /* TETRIS / GRIND */
+        .tetris-wrap {
+            flex: 1; min-height: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: space-between; gap: 6px;
         }
         #tetris-canvas {
-            border: 2px solid #333;
-            background: #050505;
-            border-radius: 5px;
-            max-height: calc(100dvh - 285px);
+            border: 2px solid rgba(138, 0, 196, 0.35);
+            background: #05060a;
+            border-radius: 8px;
+            max-height: calc(100dvh - 325px);
             width: auto;
             aspect-ratio: 1 / 2;
         }
-        .touch-controls {
+        .dpad {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            gap: 8px;
             width: 100%;
             flex-shrink: 0;
         }
-        .touch-controls button {
-            padding: 12px 0;
-            font-size: 1rem;
-            background: #181a24;
-            border-color: #3a3f54;
+        .dpad button {
+            padding: 13px 0;
+            font-size: 1.05rem;
+            background: var(--surface-2);
+            border: 1px solid rgba(138, 0, 196, 0.38);
+            border-radius: 12px;
         }
 
-        /* PREDICTIONS & MISSIONS */
-        .bet-card, .mission-card {
-            background: #0d0e14;
-            border: 1px solid #2a2a35;
-            padding: 8px;
-            border-radius: 8px;
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
+        /* ANDROID 5-TAB BOTTOM DOCK (SAFE-AREA AWARE) */
+        nav {
+            flex-shrink: 0;
+            min-height: 62px;
+            background: rgba(11, 13, 20, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(138, 0, 196, 0.35);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)) 6px;
+            gap: 4px;
+            z-index: 10;
         }
-        .bet-card { flex-direction: column; align-items: stretch; }
-        .bet-row { display: flex; gap: 4px; align-items: center; }
-        .bet-row select, .bet-row input {
-            background: #000; color: #fff; border: 1px solid #333;
-            border-radius: 4px; padding: 5px; font-size: 0.72rem; min-width: 0;
-        }
-        .mission-info h4 { margin: 0 0 2px 0; font-size: 0.8rem; color: #fff; }
-        .mission-info p { margin: 0; font-size: 0.68rem; color: #888; }
-
-        /* DATA / SAVE TAB */
-        .save-section {
-            background: #0b0c12;
-            border: 1px solid #242632;
-            border-radius: 8px;
-            padding: 8px;
+        nav button {
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            padding: 4px 2px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: var(--muted);
+            font-size: 0.62rem;
+            font-weight: 700;
         }
-        .save-section-title {
-            font-size: 0.68rem;
-            font-weight: 800;
-            color: var(--highlight);
-            text-transform: uppercase;
-        }
-        .save-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+        nav button .nav-icon { font-size: 1.2rem; line-height: 1; }
+        nav button.nav-active {
+            background: rgba(138, 0, 196, 0.25);
+            color: var(--accent-text);
+            box-shadow: inset 0 0 0 1px rgba(138, 0, 196, 0.45);
         }
 
-        /* OVERLAYS (MODALS) */
+        /* MODALS & TOASTS */
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(5, 5, 8, 0.94);
+            background: rgba(4, 6, 12, 0.9);
+            backdrop-filter: blur(8px);
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 10000;
-            backdrop-filter: blur(6px);
-            padding: 12px;
+            z-index: 1000;
+            padding: 16px;
         }
         .modal-box {
-            background: #0c0d12;
-            border: 1px solid #333;
+            background: var(--surface);
+            border: 1px solid rgba(138, 0, 196, 0.4);
+            border-radius: 16px;
             padding: 18px;
-            border-radius: 12px;
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
             text-align: center;
-            max-height: 92dvh;
+            max-height: 90dvh;
             overflow-y: auto;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.65);
         }
-        .modal-box input, .modal-box select {
+        .modal-box input, .modal-box select, textarea {
             width: 100%;
-            padding: 9px;
+            padding: 10px;
             margin: 6px 0;
-            border: 1px solid var(--highlight);
-            background: #000;
-            color: white;
-            border-radius: 6px;
-            font-size: 0.82rem;
+            background: #080a10;
+            color: #fff;
+            border: 1px solid rgba(138, 0, 196, 0.35);
+            border-radius: 10px;
+            font-size: 0.8rem;
             user-select: text;
         }
+        .modal-box input:focus, .modal-box select:focus { outline: none; border-color: var(--accent); }
 
-        /* REWARDS GRID */
         .reward-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -543,86 +630,116 @@
             margin: 12px 0;
         }
         .reward-slot {
-            background: #12131a;
-            border: 1px solid #333;
-            border-radius: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             padding: 8px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            opacity: 0.5;
+            opacity: 0.45;
         }
-        .reward-slot.active { border-color: var(--highlight); opacity: 1; box-shadow: 0 0 10px rgba(102, 252, 241, 0.35); }
-        .reward-slot.claimed { border-color: var(--default-glow); opacity: 0.85; }
-        .reward-slot.claimed::after { content: "✓"; color: var(--default-glow); font-size: 0.7rem; font-weight: bold; }
-        .reward-day { font-size: 0.65rem; color: #aaa; font-weight: bold; }
-        .reward-icon { font-size: 1.2rem; margin: 2px 0; }
+        .reward-slot.active { opacity: 1; border-color: var(--accent); box-shadow: 0 0 10px rgba(138, 0, 196, 0.4); }
+        .reward-slot.claimed { opacity: 0.85; border-color: var(--success); }
+
+        #toast-box {
+            position: fixed;
+            top: calc(62px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background: rgba(20, 16, 32, 0.96);
+            border: 1px solid var(--accent);
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 24px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            max-width: 90vw;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(138, 0, 196, 0.35);
+        }
+        #toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #toast-box.error { border-color: var(--danger); color: #ff8a95; }
     </style>
 </head>
 <body>
 
-    <!-- AUTH OVERLAY (Hidden automatically if saved session exists) -->
-    <div id="auth-overlay" class="overlay" style="display: none;">
+    <!-- FLOATING ANDROID TOAST -->
+    <div id="toast-box"></div>
+
+    <!-- HIDDEN FILE INPUTS -->
+    <input type="file" id="save-file-input" accept=".json,application/json" style="display:none;" onchange="handleFileLoad(event)" />
+    <input type="file" id="photo-file-input" accept="image/*" style="display:none;" onchange="handlePhotoPick(event)" />
+
+    <!-- AUTH MODAL -->
+    <div id="auth-overlay" class="overlay" style="display:none;">
         <div class="modal-box">
-            <h2 style="color:#fff; font-size:1.1rem; margin-bottom:8px;">GaMEE Database V2.2.1</h2>
-            <input type="text" id="auth-username" placeholder="Enter IGN (e.g. Faker)" autocomplete="off" />
-            <p style="font-size: 0.72rem; color: #aaa; margin: 8px 0 2px 0; text-align: left;">Select Starting Roster:</p>
+            <div style="font-size:1.1rem; font-weight:900; color:#fff; margin-bottom:4px;">ROAD OF IMMORTALS</div>
+            <div style="font-size:0.68rem; color:var(--accent-text); margin-bottom:12px;">V2.3-EXP • ANDROID APK EDITION</div>
+            <input type="text" id="auth-username" placeholder="Enter Manager IGN" autocomplete="off" />
+            <div style="text-align:left; font-size:0.68rem; color:var(--muted); margin-top:6px;">Starting Roster</div>
             <select id="auth-team-select">
                 <option value="Balanghai Esports">Balanghai Esports (Men)</option>
                 <option value="Balanghai Empress">Balanghai Empress (Women)</option>
             </select>
-            <button onclick="loginUser()" class="btn-primary" style="width: 100%; margin-top: 8px; padding: 10px;">Login / Register</button>
-            <hr style="border-color: #222; margin: 14px 0;">
-            <p style="font-size: 0.68rem; color: #777; margin: 0 0 4px 0;">Or restore via Save Code / File:</p>
-            <input type="password" id="auth-import-code" placeholder="Paste Base64 Save Code" />
-            <div class="save-row">
-                <button onclick="importAuthSave()" style="background: #14151c;">Restore Code</button>
-                <button onclick="triggerFileLoad(true)" style="background: #14151c;">Load File</button>
+            <button onclick="loginUser()" class="btn-primary" style="width:100%; margin-top:8px; padding:11px;">Enter Game</button>
+            <div style="border-top:1px solid var(--border); margin:14px 0 10px 0; padding-top:10px;">
+                <div style="font-size:0.66rem; color:var(--muted); margin-bottom:4px;">Restore Existing Profile</div>
+                <input type="password" id="auth-import-code" placeholder="Paste Save Code" />
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                    <button onclick="importAuthSave()">Restore Code</button>
+                    <button onclick="triggerFileLoad(true)">Load .JSON</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- NEWBIE LOGIN REWARDS OVERLAY -->
-    <div id="rewards-overlay" class="overlay" style="display: none;">
+    <!-- 7-DAY NEWBIE REWARDS MODAL -->
+    <div id="rewards-overlay" class="overlay" style="display:none;">
         <div class="modal-box">
-            <h2 style="color:#fff; font-size:1.05rem;">Immortals Launch Event</h2>
-            <p style="font-size:0.75rem; margin:4px 0;">Welcome, <span id="reward-user-name" style="color:var(--highlight); font-weight:bold;"></span>!</p>
+            <div style="font-size:1rem; font-weight:900; color:#fff;">Immortals Launch Supply</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Welcome, <b id="reward-user-name" style="color:var(--accent-text);"></b></div>
             <div class="reward-grid" id="newbie-rewards-grid"></div>
-            <button id="btn-claim-rewards" onclick="claimDailyRewards()" class="btn-primary" style="width: 100%; padding: 10px;">Claim Today's Supply</button>
-            <button onclick="closeRewards()" style="width: 100%; margin-top: 6px; background: transparent; border: none; color: #777;">Close</button>
+            <button id="btn-claim-rewards" onclick="claimDailyRewards()" class="btn-primary" style="width:100%; padding:11px;">Claim Today's Supply</button>
+            <button onclick="closeRewards()" style="width:100%; margin-top:6px; background:transparent; border:none; color:var(--muted);">Close</button>
         </div>
     </div>
 
     <!-- PLAYER ACTION MODAL -->
-    <div id="player-action-overlay" class="overlay" style="display: none;">
-        <div class="modal-box" style="max-width: 300px;">
-            <div id="pam-card-preview" style="display:flex; justify-content:center; margin-bottom: 10px;"></div>
-            <div id="pam-equip-section" style="display: flex; flex-direction: column; gap: 5px;">
-                <p style="font-size: 0.68rem; color: #aaa; margin: 0;">ASSIGN TO MAIN FIVE</p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
-                    <button onclick="equipPlayer('EXP')">EXP</button>
-                    <button onclick="equipPlayer('Jungle')">Jungle</button>
-                    <button onclick="equipPlayer('Mid')">Mid</button>
-                    <button onclick="equipPlayer('Gold')">Gold</button>
-                    <button onclick="equipPlayer('Roam')" style="grid-column: span 2;">Roam</button>
+    <div id="player-action-overlay" class="overlay" style="display:none;">
+        <div class="modal-box" style="max-width:310px;">
+            <div id="pam-card-preview" style="width:128px; margin:0 auto 10px auto;"></div>
+            <button onclick="triggerPhotoPickForSelected()" style="width:100%; margin-bottom:10px; border-color:var(--accent); color:var(--accent-text);">📷 Test / Set Card Photo</button>
+            <div id="pam-equip-section">
+                <div style="font-size:0.64rem; color:var(--muted); margin-bottom:5px; text-transform:uppercase;">Assign to Main Five</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                    <button class="btn-sm" onclick="equipPlayer('EXP')">EXP</button>
+                    <button class="btn-sm" onclick="equipPlayer('Jungle')">Jungle</button>
+                    <button class="btn-sm" onclick="equipPlayer('Mid')">Mid</button>
+                    <button class="btn-sm" onclick="equipPlayer('Gold')">Gold</button>
+                    <button class="btn-sm" onclick="equipPlayer('Roam')" style="grid-column:span 2;">Roam</button>
                 </div>
             </div>
-            <div id="pam-unequip-section" style="display: none; margin-top: 8px;">
-                <button onclick="unequipPlayer()" style="width: 100%;">Unequip to Reserves</button>
+            <div id="pam-unequip-section" style="display:none;">
+                <button onclick="unequipPlayer()" style="width:100%;">Unequip to Reserves</button>
             </div>
-            <div style="display: flex; gap: 6px; margin-top: 12px;">
-                <button id="pam-sell-btn" class="btn-danger" style="flex: 1;">Sell</button>
-                <button onclick="closePlayerModal()" style="flex: 1; background: #222; color: #aaa;">Cancel</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px;">
+                <button id="pam-sell-btn" class="btn-danger">Sell</button>
+                <button onclick="closePlayerModal()">Close</button>
             </div>
         </div>
     </div>
 
     <!-- CREATE PLAYER MODAL -->
-    <div id="create-player-overlay" class="overlay" style="display: none;">
-        <div class="modal-box" style="max-width: 320px;">
-            <h2 style="color:#fff; font-size:0.95rem;">Draft Custom Player</h2>
-            <p style="font-size: 0.72rem; color: #888; margin: 4px 0 8px 0;">Random 80-95 OVR • Cost: 💎 1,000</p>
-            <input type="text" id="cp-name" placeholder="Player Name" maxlength="15" />
+    <div id="create-player-overlay" class="overlay" style="display:none;">
+        <div class="modal-box" style="max-width:310px;">
+            <div style="font-size:0.95rem; font-weight:900; color:#fff;">Draft Custom Player</div>
+            <div style="font-size:0.68rem; color:var(--muted); margin:4px 0 8px 0;">Random 80-95 OVR • Cost 💎 1,000</div>
+            <input type="text" id="cp-name" placeholder="Player IGN" maxlength="15" />
             <select id="cp-role">
                 <option value="EXP">EXP Lane</option>
                 <option value="Jungle">Jungler</option>
@@ -630,53 +747,67 @@
                 <option value="Gold">Gold Lane</option>
                 <option value="Roam">Roam</option>
             </select>
-            <div style="display: flex; gap: 6px; margin-top: 10px;">
-                <button onclick="confirmCreatePlayer()" class="btn-primary" style="flex: 1;">Draft</button>
-                <button onclick="closeCreatePlayer()" style="flex: 1; background: #222; color: #aaa;">Cancel</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+                <button onclick="confirmCreatePlayer()" class="btn-primary">Draft</button>
+                <button onclick="closeCreatePlayer()">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- HIDDEN FILE INPUT FOR SAVE LOADING -->
-    <input type="file" id="save-file-input" accept=".json,application/json" style="display:none;" onchange="handleFileLoad(event)" />
-
-    <!-- ANDROID TOP BAR -->
+    <!-- TOP ANDROID HUD -->
     <header>
-        <div class="app-title-wrap">
-            <span class="app-title">IMMORTALS V2.2.1</span>
-            <span class="app-user" id="display-user">Loading...</span>
+        <div class="hud-brand">
+            <div class="hud-avatar" id="hud-initial">R</div>
+            <div class="hud-meta">
+                <div class="hud-user" id="display-user">Loading...</div>
+                <div class="hud-sub"><span class="save-dot"></span> V2.3-EXP • APK</div>
+            </div>
         </div>
-        <div class="top-stats">
-            <div class="stat-badge">💎 <span id="currency" style="color:var(--highlight);">5,000</span></div>
-            <div class="stat-badge">⭐ <span id="team-ovr" style="color:#fff;">0</span></div>
+        <div class="hud-pills">
+            <div class="pill">💎 <span id="currency" style="color:var(--accent-text);">5,000</span></div>
+            <div class="pill">⭐ <span id="team-ovr">0</span></div>
         </div>
     </header>
 
-    <!-- MAIN LOCKED CONTENT AREA -->
-    <div class="container">
-        <!-- GACHA PAGE -->
-        <div id="gacha" class="page active">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>★ Balanghai & UAAP Banner</h2>
-                    <span style="font-size:0.62rem; color:var(--ssr-glow);">10x = SR/SSR Pity</span>
+    <!-- MAIN LOCKED VIEWPORT -->
+    <main>
+        <!-- TAB 1: SCOUT -->
+        <section id="page-gacha" class="page active">
+            <div class="banner-hero">
+                <div>
+                    <div class="banner-title">★ Balanghai & UAAP Banner</div>
+                    <div class="banner-sub">10x Pull = Guaranteed SR/SSR Balanghai</div>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; flex-shrink: 0;">
-                    <button onclick="drawGacha(1)">1x Scout (💎300)</button>
-                    <button onclick="drawGacha(10)" class="btn-primary">10x Scout (💎3000)</button>
+                <span class="badge badge-ok">LIVE</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; flex-shrink:0;">
+                <button onclick="drawGacha(1)">1x Scout • 💎300</button>
+                <button onclick="drawGacha(10)" class="btn-primary">10x Scout • 💎3000</button>
+            </div>
+            <div class="card-panel">
+                <div class="section-head">
+                    <h2>Scout Results</h2>
+                    <span style="font-size:0.64rem; color:var(--muted);">Full-Art Cards</span>
                 </div>
                 <div class="scroll-area">
-                    <div id="gacha-output" class="card-grid"></div>
+                    <div id="gacha-output" class="card-grid">
+                        <div style="grid-column:span 3; text-align:center; padding:36px 10px; color:var(--muted); font-size:0.76rem;">
+                            Tap <b>1x</b> or <b>10x Scout</b> to recruit Balanghai & UAAP players.
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ROSTER PAGE -->
-        <div id="roster" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Main Five & Reserves</h2>
-                    <button onclick="openCreatePlayer()" style="padding: 4px 8px; font-size: 0.65rem;">+ Custom Draft</button>
+        <!-- TAB 2: ROSTER -->
+        <section id="page-roster" class="page">
+            <div class="card-panel">
+                <div class="section-head">
+                    <h2>Main Five</h2>
+                    <div style="display:flex; gap:5px;">
+                        <button onclick="autoDismantleLowOVR()" class="btn-sm btn-danger">♻️ &lt;90 OVR</button>
+                        <button onclick="openCreatePlayer()" class="btn-sm btn-primary">+ Draft</button>
+                    </div>
                 </div>
                 <div class="main-five-strip">
                     <div class="role-slot" id="slot-EXP"></div>
@@ -685,149 +816,187 @@
                     <div class="role-slot" id="slot-Gold"></div>
                     <div class="role-slot" id="slot-Roam"></div>
                 </div>
-                <div style="font-size:0.65rem; color:#888; margin-bottom:4px; flex-shrink:0;">RESERVES (Tap card to Equip / Sell)</div>
+                <div style="font-size:0.64rem; color:var(--muted); margin-bottom:5px; flex-shrink:0; display:flex; justify-content:space-between;">
+                    <span>RESERVES</span>
+                    <span>&lt;90 Dismantle: 15-30💎</span>
+                </div>
                 <div class="scroll-area">
-                    <div class="card-grid" id="reserves-grid"></div>
+                    <div id="reserves-grid" class="card-grid"></div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- SCRIMS PAGE -->
-        <div id="scrims" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>MLBB Live Scrimmage</h2>
-                </div>
-                <div class="scrim-controls">
-                    <select id="enemy-select">
-                        <option value="82">Urian Vanguards (82)</option>
-                        <option value="86">UP Maroons (86)</option>
-                        <option value="88">UST Teletigers (88)</option>
-                        <option value="90">ADMU Loyola (90)</option>
-                        <option value="94">NU Bulldogs (94)</option>
-                        <option value="96">DLSU Viridis (96)</option>
-                        <option value="98">Blacklist Intl (98)</option>
-                    </select>
-                    <button onclick="startScrim()" class="btn-primary">Start</button>
-                </div>
-                <div class="scrims-body">
-                    <div class="minimap-container" onclick="pingMap(event)">
-                        <canvas id="minimap" width="150" height="150"></canvas>
+        <!-- TAB 3: ARENA (SCRIMS / CUP / PREDICTOR) -->
+        <section id="page-arena" class="page">
+            <div class="seg-tabs">
+                <button class="seg-active" onclick="switchSub('arena', 'scrims', this)">⚔️ Scrims</button>
+                <button onclick="switchSub('arena', 'cup', this)">🏆 Cup</button>
+                <button onclick="switchSub('arena', 'bet', this)">🎲 Predictor</button>
+            </div>
+
+            <!-- SUB: SCRIMS -->
+            <div id="sub-arena-scrims" class="subview active">
+                <div class="card-panel">
+                    <div class="scrim-bar">
+                        <select id="enemy-select">
+                            <option value="82">Urian Vanguards (82)</option>
+                            <option value="86">UP Maroons (86)</option>
+                            <option value="88">UST Teletigers (88)</option>
+                            <option value="90">ADMU Loyola (90)</option>
+                            <option value="94">NU Bulldogs (94)</option>
+                            <option value="96">DLSU Viridis (96)</option>
+                            <option value="98">Blacklist Intl (98)</option>
+                        </select>
+                        <select id="series-select" style="flex:0 0 64px;">
+                            <option value="1">Bo1</option>
+                            <option value="3" selected>Bo3</option>
+                            <option value="5">Bo5</option>
+                        </select>
+                        <button id="btn-start-scrim" onclick="startScrim()" class="btn-primary">Play</button>
+                    </div>
+                    <div class="series-board" id="series-board">
+                        <span style="color:var(--accent-text);">YOUR TEAM 0</span>
+                        <span style="color:var(--muted);">READY • BO3</span>
+                        <span style="color:#fff;">0 ENEMY</span>
+                    </div>
+                    <div class="minimap-wrap" onclick="pingMap(event)">
+                        <canvas id="minimap" width="132" height="132"></canvas>
                     </div>
                     <div class="match-log" id="match-log">
-                        <div>Awaiting match initialization...</div>
+                        <div style="color:var(--muted);">Select Bo1/Bo3/Bo5 • Press Play to enter Land of Dawn...</div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- TOURNAMENT PAGE -->
-        <div id="tournament" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Collegiate Cup</h2>
-                    <span id="tourney-status" style="font-size:0.7rem; color:var(--highlight); font-weight:bold;">Not Started</span>
-                </div>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom: 10px; flex-shrink:0;">
-                    <button onclick="generateTournament()">New Bracket</button>
-                    <button onclick="playTournamentRound()" class="btn-primary">Play Round</button>
-                </div>
-                <div class="scroll-area" id="bracket-display"></div>
-            </div>
-        </div>
-
-        <!-- PREDICTOR PAGE -->
-        <div id="predictor" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Esports Predictor</h2>
-                    <button onclick="generatePredictions()" style="padding:4px 8px; font-size:0.65rem;">Refresh</button>
-                </div>
-                <div class="scroll-area" id="prediction-matches"></div>
-            </div>
-        </div>
-
-        <!-- GRIND / TETRIS PAGE -->
-        <div id="minigame" class="page">
-            <div class="panel">
-                <div class="tetris-wrap">
-                    <div class="tetris-stats">
-                        <span>SCORE: <span id="tetris-score" style="color:#fff;">0</span></span>
-                        <span>LINES: <span id="tetris-lines" style="color:var(--highlight);">0</span></span>
-                        <button onclick="startTetris()" class="btn-primary" style="padding:4px 10px;">Start</button>
+            <!-- SUB: TOURNAMENT -->
+            <div id="sub-arena-cup" class="subview">
+                <div class="card-panel">
+                    <div class="section-head">
+                        <h2>Collegiate Cup</h2>
+                        <span id="tourney-status" class="badge badge-custom">Not Started</span>
                     </div>
-                    <canvas id="tetris-canvas" width="200" height="400"></canvas>
-                    <div class="touch-controls">
-                        <button onclick="tMove(-1)">◀</button>
-                        <button onclick="tRotate()">↻</button>
-                        <button onclick="tDrop()">▼</button>
-                        <button onclick="tMove(1)">▶</button>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; flex-shrink:0;">
+                        <button onclick="generateTournament()">New Bracket</button>
+                        <button onclick="playTournamentRound()" class="btn-primary">Play Round</button>
                     </div>
+                    <div class="scroll-area" id="bracket-display"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- MISSIONS PAGE -->
-        <div id="missions" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Daily Missions</h2>
-                    <span style="font-size:0.65rem; color:#888;">Resets Daily</span>
+            <!-- SUB: PREDICTOR -->
+            <div id="sub-arena-bet" class="subview">
+                <div class="card-panel">
+                    <div class="section-head">
+                        <h2>MPL / M-Series Predictor</h2>
+                        <button onclick="generatePredictions()" class="btn-sm">Refresh</button>
+                    </div>
+                    <div class="scroll-area" id="prediction-matches"></div>
                 </div>
-                <div class="scroll-area" id="missions-container"></div>
             </div>
-        </div>
+        </section>
 
-        <!-- SAVE/LOAD DATA PAGE -->
-        <div id="save" class="page">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Data & Autosave</h2>
-                    <span id="autosave-status" style="font-size:0.62rem; color:var(--default-glow);">Autosave Active</span>
-                </div>
-                <div class="scroll-area" style="display:flex; flex-direction:column; gap:8px;">
-                    <div class="save-section">
-                        <div class="save-section-title">Save / Load File (.json)</div>
-                        <div class="save-row">
-                            <button onclick="downloadSaveFile()" class="btn-primary">💾 Save File</button>
-                            <button onclick="triggerFileLoad(false)">📂 Load File</button>
+        <!-- TAB 4: GRIND (BLOCKS / MISSIONS) -->
+        <section id="page-grind" class="page">
+            <div class="seg-tabs">
+                <button class="seg-active" onclick="switchSub('grind', 'blocks', this)">🧱 Block Grind</button>
+                <button onclick="switchSub('grind', 'tasks', this)">📋 Daily Tasks</button>
+            </div>
+
+            <!-- SUB: BLOCKS -->
+            <div id="sub-grind-blocks" class="subview active">
+                <div class="card-panel">
+                    <div class="tetris-wrap">
+                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; font-size:0.75rem; font-weight:800;">
+                            <span>SCORE: <b id="tetris-score" style="color:#fff;">0</b></span>
+                            <span>LINES: <b id="tetris-lines" style="color:var(--accent-text);">0</b></span>
+                            <button onclick="startTetris()" class="btn-sm btn-primary">Start</button>
+                        </div>
+                        <canvas id="tetris-canvas" width="200" height="400"></canvas>
+                        <div class="dpad">
+                            <button onclick="tMove(-1)">◀</button>
+                            <button onclick="tRotate()">↻</button>
+                            <button onclick="tDrop()">▼</button>
+                            <button onclick="tMove(1)">▶</button>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <div class="save-section">
-                        <div class="save-section-title">Quick Save Code (Backup)</div>
-                        <div class="save-row">
-                            <button onclick="exportSaveCode()">Generate Code</button>
-                            <button onclick="importSaveCode()" class="btn-danger">Import Code</button>
-                        </div>
-                        <textarea id="export-area" rows="2" style="width:100%; background:#000; color:#fff; border:1px solid #333; padding:5px; font-size:0.68rem; resize:none; user-select:text;" readonly placeholder="Generated code appears here..."></textarea>
-                        <textarea id="import-area" rows="2" style="width:100%; background:#000; color:#fff; border:1px solid #333; padding:5px; font-size:0.68rem; resize:none; user-select:text;" placeholder="Paste Save Code to restore..."></textarea>
+            <!-- SUB: MISSIONS -->
+            <div id="sub-grind-tasks" class="subview">
+                <div class="card-panel">
+                    <div class="section-head">
+                        <h2>Daily Missions</h2>
+                        <span style="font-size:0.64rem; color:var(--muted);">Resets Daily</span>
                     </div>
+                    <div class="scroll-area" id="missions-container"></div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="save-row" style="margin-top:auto;">
-                        <button onclick="switchProfile()" style="font-size:0.65rem; background:#14151e; color:#ccc;">Switch Profile</button>
-                        <button onclick="clearData()" class="btn-danger" style="font-size:0.65rem;">Reset Data</button>
+        <!-- TAB 5: SYSTEM (SAVE / APK ASSETS LAB) -->
+        <section id="page-system" class="page">
+            <div class="seg-tabs">
+                <button class="seg-active" onclick="switchSub('system', 'save', this)">💾 Save & Data</button>
+                <button onclick="switchSub('system', 'assets', this); renderAssetsLab();">🖼️ APK Assets Lab</button>
+            </div>
+
+            <!-- SUB: SAVE -->
+            <div id="sub-system-save" class="subview active">
+                <div class="card-panel">
+                    <div class="section-head">
+                        <h2>Android Persistence</h2>
+                        <span id="autosave-status" class="badge badge-ok">Autosave ON</span>
+                    </div>
+                    <div class="scroll-area" style="display:flex; flex-direction:column; gap:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                            <button onclick="downloadSaveFile()" class="btn-primary">💾 Save .JSON</button>
+                            <button onclick="triggerFileLoad(false)">📂 Load .JSON</button>
+                        </div>
+                        <div style="border-top:1px solid var(--border); padding-top:8px;">
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:4px;">
+                                <button onclick="exportSaveCode()" class="btn-sm">Generate Code</button>
+                                <button onclick="importSaveCode()" class="btn-sm btn-danger">Import Code</button>
+                            </div>
+                            <textarea id="export-area" rows="2" readonly placeholder="Generated backup code..."></textarea>
+                            <textarea id="import-area" rows="2" placeholder="Paste backup code here..."></textarea>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:auto;">
+                            <button onclick="switchProfile()" class="btn-sm">Switch Profile</button>
+                            <button onclick="clearData()" class="btn-sm btn-danger">Reset Data</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- ANDROID BOTTOM NAVIGATION BAR -->
+            <!-- SUB: APK ASSETS LAB -->
+            <div id="sub-system-assets" class="subview">
+                <div class="card-panel">
+                    <div class="section-head">
+                        <h2>Card Image & APK Assets</h2>
+                        <button onclick="clearCustomPhotos()" class="btn-sm btn-danger">Reset Photos</button>
+                    </div>
+                    <div style="font-size:0.64rem; color:var(--muted); margin-bottom:8px; flex-shrink:0;">
+                        Put PNGs in <code style="color:var(--accent-text);">assets/players/</code> inside your APK, or tap <b>Test</b> to pick a gallery photo.
+                    </div>
+                    <div class="scroll-area" id="assets-lab-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5-TAB ANDROID BOTTOM DOCK -->
     <nav id="bottom-nav">
-        <button onclick="showPage('gacha', this)" class="nav-active"><span class="nav-icon">🎫</span>Scout</button>
+        <button class="nav-active" onclick="showPage('gacha', this)"><span class="nav-icon">🎫</span>Scout</button>
         <button onclick="showPage('roster', this)"><span class="nav-icon">👥</span>Roster</button>
-        <button onclick="showPage('scrims', this)"><span class="nav-icon">⚔️</span>Scrims</button>
-        <button onclick="showPage('tournament', this)"><span class="nav-icon">🏆</span>Cup</button>
-        <button onclick="showPage('predictor', this)"><span class="nav-icon">🎲</span>Bet</button>
-        <button onclick="showPage('minigame', this)"><span class="nav-icon">🧱</span>Grind</button>
-        <button onclick="showPage('missions', this)"><span class="nav-icon">📋</span>Tasks</button>
-        <button onclick="showPage('save', this)"><span class="nav-icon">💾</span>Data</button>
+        <button onclick="showPage('arena', this)"><span class="nav-icon">⚔️</span>Arena</button>
+        <button onclick="showPage('grind', this)"><span class="nav-icon">🎮</span>Grind</button>
+        <button onclick="showPage('system', this)"><span class="nav-icon">⚙️</span>System</button>
     </nav>
 
     <script>
-        /* ================= STATE & CONSTANTS ================= */
-        let defaultState = {
+        /* ================= CONSTANTS & STATE ================= */
+        const defaultState = {
             username: "Guest",
             diamonds: 5000,
             inventory: [],
@@ -852,18 +1021,25 @@
             'NU Bulldogs', 'FEU Tamaraws', 'UE Warriors', 'Adamson Falcons',
             'Blacklist Intl', 'ECHO', 'AP Bren', 'ONIC PH', 'RSG PH'
         ];
+
+        /* UPDATED V2.3 ROSTERS (BLH EMPRESS & BALANGHAI ESPORTS MEN) */
         const BALANGHAI_PRESETS = [
-            { name: 'Vyxen', role: 'Jungle', team: 'Balanghai Empress' },
-            { name: 'Zhilian IX', role: 'EXP', team: 'Balanghai Empress' },
-            { name: 'Reeseiii', role: 'Gold', team: 'Balanghai Empress' },
-            { name: 'Alarie', role: 'Mid', team: 'Balanghai Empress' },
-            { name: 'Aila', role: 'Roam', team: 'Balanghai Empress' },
-            { name: 'Akashiii', role: 'Jungle', team: 'Balanghai Esports' },
-            { name: 'METANOIA', role: 'Mid', team: 'Balanghai Esports' },
-            { name: 'Kaldryx', role: 'EXP', team: 'Balanghai Esports' },
-            { name: 'Reizu', role: 'Gold', team: 'Balanghai Esports' },
-            { name: 'Niiixczz', role: 'Roam', team: 'Balanghai Esports' }
+            // Balanghai Esports (Men)
+            { name: 'Reizuu', role: 'Gold', team: 'Balanghai Esports' },
+            { name: 'Kaldryx.', role: 'EXP', team: 'Balanghai Esports' },
+            { name: 'Niiicxzz', role: 'Mid', team: 'Balanghai Esports' },
+            { name: 'Truk', role: 'Roam', team: 'Balanghai Esports' },
+            { name: 'METANOIA', role: 'Jungle', team: 'Balanghai Esports' },
+            { name: 'Akashii', role: 'EXP', team: 'Balanghai Esports' },
+            // Balanghai Empress (Women)
+            { name: 'RIESHA', role: 'Roam', team: 'Balanghai Empress' },
+            { name: 'REESEIIY.', role: 'Gold', team: 'Balanghai Empress' },
+            { name: 'VYXÉN.', role: 'Jungle', team: 'Balanghai Empress' },
+            { name: 'ZHILIAN IX.', role: 'EXP', team: 'Balanghai Empress' },
+            { name: 'SAIZA.', role: 'Mid', team: 'Balanghai Empress' },
+            { name: 'KYUUU.', role: 'Gold', team: 'Balanghai Empress' }
         ];
+
         const NEWBIE_REWARDS = [
             { day: 1, type: 'diamonds', amount: 100000, label: '💎100K' },
             { day: 2, type: 'player', label: 'SR/SSR' },
@@ -874,10 +1050,22 @@
             { day: 7, type: 'diamonds', amount: 5000000, label: '💎5M' }
         ];
 
-        /* ================= DUAL-LAYER ANDROID PERSISTENCE (IndexedDB + localStorage) ================= */
+        /* ================= TOAST NOTIFICATIONS ================= */
+        let toastTimer = null;
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toast-box');
+            el.innerText = msg;
+            el.className = isError ? 'show error' : 'show';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.className = ''; }, 2400);
+        }
+
+        /* ================= DUAL-LAYER ANDROID PERSISTENCE + IMAGE STORE ================= */
         const IDB_NAME = 'ROI_Android_DB';
         const IDB_STORE = 'saves';
         let dbInstance = null;
+        let customPhotos = {};
+        let pendingPhotoSlug = null;
 
         function openSaveDB() {
             return new Promise((resolve) => {
@@ -898,10 +1086,7 @@
         async function idbSet(key, val) {
             const db = await openSaveDB();
             if (!db) return;
-            try {
-                const tx = db.transaction(IDB_STORE, 'readwrite');
-                tx.objectStore(IDB_STORE).put(val, key);
-            } catch (e) {}
+            try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(val, key); } catch (e) {}
         }
 
         async function idbGet(key) {
@@ -909,8 +1094,7 @@
             if (!db) return null;
             return new Promise((resolve) => {
                 try {
-                    const tx = db.transaction(IDB_STORE, 'readonly');
-                    const req = tx.objectStore(IDB_STORE).get(key);
+                    const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
                     req.onsuccess = () => resolve(req.result || null);
                     req.onerror = () => resolve(null);
                 } catch (e) { resolve(null); }
@@ -920,10 +1104,7 @@
         async function idbDelete(key) {
             const db = await openSaveDB();
             if (!db) return;
-            try {
-                const tx = db.transaction(IDB_STORE, 'readwrite');
-                tx.objectStore(IDB_STORE).delete(key);
-            } catch (e) {}
+            try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).delete(key); } catch (e) {}
         }
 
         function mergeSafeState(parsed) {
@@ -947,12 +1128,157 @@
 
             const statusEl = document.getElementById('autosave-status');
             if (statusEl) {
-                const now = new Date();
-                statusEl.innerText = `Saved ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                statusEl.innerText = `Saved ${t}`;
             }
         }
 
+        /* ================= OFFLINE CHARACTER CARD ART & APK ASSET RESOLVER ================= */
+        function getPlayerSlug(name) {
+            return String(name || 'player')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '');
+        }
+
+        function generateOfflinePortrait(name, role, rarity) {
+            const r = (rarity || 'default').toLowerCase();
+            const palettes = {
+                ssr: ['#452c02', '#f59e0b', '#fef08a'],
+                sr: ['#2e1065', '#9333ea', '#e9d5ff'],
+                r: ['#172554', '#2563eb', '#bfdbfe'],
+                default: ['#052e16', '#16a34a', '#bbf7d0']
+            };
+            const [c1, c2, c3] = palettes[r] || palettes.default;
+            const initial = (name || '?').charAt(0).toUpperCase();
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${c1}"/>
+                            <stop offset="100%" stop-color="#070912"/>
+                        </linearGradient>
+                        <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+                            <stop offset="0%" stop-color="${c2}" stop-opacity="0.65"/>
+                            <stop offset="100%" stop-color="${c1}" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="240" height="320" fill="url(#bg)"/>
+                    <rect width="240" height="320" fill="url(#glow)"/>
+                    <path d="M0 240 L240 160 L240 320 L0 320 Z" fill="#000" opacity="0.28"/>
+                    <circle cx="120" cy="112" r="44" fill="${c2}" opacity="0.9"/>
+                    <path d="M52 248 C58 182, 182 182, 188 248 Z" fill="${c2}" opacity="0.85"/>
+                    <path d="M88 106 L152 106 L144 122 L96 122 Z" fill="#06080f" opacity="0.85"/>
+                    <rect x="102" y="111" width="36" height="5" rx="2" fill="${c3}"/>
+                    <text x="120" y="218" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" fill="${c3}" opacity="0.35">${initial}</text>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function getCardArtSources(p) {
+            const slug = getPlayerSlug(p.name);
+            const fallback = generateOfflinePortrait(p.name, p.role, p.rarity);
+            if (customPhotos[slug]) return { primary: customPhotos[slug], fallback };
+            return { primary: `assets/players/${slug}.png`, fallback };
+        }
+
+        function triggerPhotoPick(slug) {
+            pendingPhotoSlug = slug;
+            const input = document.getElementById('photo-file-input');
+            input.value = '';
+            input.click();
+        }
+
+        function triggerPhotoPickForSelected() {
+            const p = state.inventory.find(x => x.id === selectedPlayerId);
+            if (p) triggerPhotoPick(getPlayerSlug(p.name));
+        }
+
+        function handlePhotoPick(e) {
+            const file = e.target.files[0];
+            if (!file || !pendingPhotoSlug) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 240, maxH = 320;
+                    let w = img.width, h = img.height;
+                    const scale = Math.min(maxW / w, maxH / h, 1);
+                    canvas.width = Math.round(w * scale);
+                    canvas.height = Math.round(h * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.82);
+
+                    customPhotos[pendingPhotoSlug] = compressed;
+                    await idbSet('custom_photos_map', customPhotos);
+                    showToast(`Card photo updated for ${pendingPhotoSlug}!`);
+                    renderRoster();
+                    renderAssetsLab();
+                    if (selectedPlayerId) openPlayerModal(selectedPlayerId);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function clearCustomPhotos() {
+            if (!confirm("Reset all custom gallery test photos?")) return;
+            customPhotos = {};
+            await idbDelete('custom_photos_map');
+            renderRoster();
+            renderAssetsLab();
+            showToast("Custom photos cleared.");
+        }
+
+        function renderAssetsLab() {
+            const list = document.getElementById('assets-lab-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            BALANGHAI_PRESETS.forEach(p => {
+                const slug = getPlayerSlug(p.name);
+                const path = `assets/players/${slug}.png`;
+                const fallback = generateOfflinePortrait(p.name, p.role, 'SSR');
+                const hasCustom = !!customPhotos[slug];
+                const badgeId = `asset-badge-${slug}`;
+                const imgSrc = hasCustom ? customPhotos[slug] : path;
+
+                list.innerHTML += `
+                    <div class="asset-row">
+                        <img class="asset-thumb" src="${imgSrc}" onerror="this.onerror=null; this.src='${fallback}';">
+                        <div class="asset-meta">
+                            <div class="asset-name">${p.name} <span style="color:var(--muted); font-weight:600; font-size:0.62rem;">(${p.role})</span></div>
+                            <div class="asset-path">${path}</div>
+                        </div>
+                        <span id="${badgeId}" class="badge ${hasCustom ? 'badge-custom' : 'badge-svg'}">${hasCustom ? 'GALLERY' : 'CHECKING'}</span>
+                        <button class="btn-sm" onclick="triggerPhotoPick('${slug}')">Test</button>
+                    </div>
+                `;
+
+                if (!hasCustom) {
+                    const probe = new Image();
+                    probe.onload = () => {
+                        const b = document.getElementById(badgeId);
+                        if (b) { b.className = 'badge badge-ok'; b.innerText = 'APK FILE'; }
+                    };
+                    probe.onerror = () => {
+                        const b = document.getElementById(badgeId);
+                        if (b) { b.className = 'badge badge-svg'; b.innerText = 'SVG FALLBACK'; }
+                    };
+                    probe.src = path;
+                }
+            });
+        }
+
+        /* ================= APP BOOT & LIFECYCLE ================= */
         async function initApp() {
+            const savedPhotos = await idbGet('custom_photos_map');
+            if (savedPhotos && typeof savedPhotos === 'object') customPhotos = savedPhotos;
+
             let restored = null;
             try {
                 const lastUser = localStorage.getItem(LAST_USER_KEY);
@@ -962,12 +1288,9 @@
                 }
             } catch (e) {}
 
-            // Fallback to IndexedDB if localStorage was cleared by Android WebView
             if (!restored) {
                 const idbRaw = await idbGet('active_save');
-                if (idbRaw) {
-                    try { restored = JSON.parse(idbRaw); } catch (e) {}
-                }
+                if (idbRaw) { try { restored = JSON.parse(idbRaw); } catch (e) {} }
             }
 
             if (restored && restored.username && restored.username !== "Guest") {
@@ -979,12 +1302,11 @@
             }
         }
 
-        // Android APK Lifecycle Autosave Triggers
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveData(); });
         window.addEventListener('pagehide', saveData);
         window.addEventListener('beforeunload', saveData);
         window.addEventListener('blur', saveData);
-        document.addEventListener('pause', saveData, false); // Cordova / Capacitor Android pause event
+        document.addEventListener('pause', saveData, false);
 
         let autosaveTimer = null;
         function startAutosave() {
@@ -996,7 +1318,7 @@
         async function loginUser() {
             let user = document.getElementById('auth-username').value.trim();
             let chosenTeam = document.getElementById('auth-team-select').value;
-            if (!user) return alert("Please enter an IGN.");
+            if (!user) return showToast("Please enter an IGN.", true);
 
             let savedRaw = null;
             try { savedRaw = localStorage.getItem(SAVE_KEY + user); } catch (e) {}
@@ -1004,26 +1326,26 @@
 
             if (savedRaw) {
                 state = mergeSafeState(JSON.parse(savedRaw));
+                showToast(`Welcome back, ${state.username}!`);
             } else {
                 state = JSON.parse(JSON.stringify(defaultState));
                 state.username = user;
                 let teamPresets = BALANGHAI_PRESETS.filter(p => p.team === chosenTeam);
-                if (teamPresets.length < 5) teamPresets = BALANGHAI_PRESETS;
-                state.inventory = teamPresets.slice(0, 5).map(p => ({
+                state.inventory = teamPresets.map((p, idx) => ({
                     id: Math.random().toString(36).substr(2, 9),
-                    name: p.name, team: p.team, role: p.role, ovr: 80, rarity: 'default', title: 'Starter'
+                    name: p.name, team: p.team, role: p.role, ovr: 80, rarity: 'default', title: idx === 5 ? '6th Man' : 'Starter'
                 }));
+                showToast(`Started with ${chosenTeam} (6 Players)!`);
             }
             document.getElementById('auth-overlay').style.display = 'none';
             finalizeLogin();
         }
 
         function importAuthSave() {
-            let code = document.getElementById('auth-import-code').value.trim();
-            if (loadFromCodeString(code)) {
+            if (loadFromCodeString(document.getElementById('auth-import-code').value.trim())) {
                 document.getElementById('auth-overlay').style.display = 'none';
                 finalizeLogin();
-                alert("Profile Restored!");
+                showToast("Profile restored!");
             }
         }
 
@@ -1047,7 +1369,6 @@
 
         /* ================= FILE & CODE SAVE/LOAD ================= */
         let fileLoadFromAuth = false;
-
         function downloadSaveFile() {
             saveData();
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1059,6 +1380,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
+            showToast("Save file exported!");
         }
 
         function triggerFileLoad(fromAuth) {
@@ -1080,13 +1402,9 @@
                         if (fileLoadFromAuth) document.getElementById('auth-overlay').style.display = 'none';
                         finalizeLogin();
                         renderRoster();
-                        alert(`Loaded save file for ${state.username}!`);
-                    } else {
-                        alert("Invalid save file format.");
-                    }
-                } catch (err) {
-                    alert("Could not read save file.");
-                }
+                        showToast(`Loaded ${state.username}'s save!`);
+                    } else showToast("Invalid save file.", true);
+                } catch (err) { showToast("Could not read file.", true); }
             };
             reader.readAsText(file);
         }
@@ -1094,16 +1412,15 @@
         function exportSaveCode() {
             saveData();
             document.getElementById('export-area').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-            alert("Backup code generated!");
+            showToast("Backup code generated!");
         }
 
         function importSaveCode() {
-            let code = document.getElementById('import-area').value.trim();
-            if (loadFromCodeString(code)) {
-                alert("Data Override Successful!");
+            if (loadFromCodeString(document.getElementById('import-area').value.trim())) {
                 finalizeLogin();
                 renderRoster();
                 document.getElementById('import-area').value = "";
+                showToast("Profile restored from code!");
             }
         }
 
@@ -1111,26 +1428,16 @@
             if (!code) return false;
             try {
                 let jsonStr;
-                try { jsonStr = decodeURIComponent(escape(atob(code))); }
-                catch (e) { jsonStr = atob(code); }
+                try { jsonStr = decodeURIComponent(escape(atob(code))); } catch (e) { jsonStr = atob(code); }
                 let parsed = JSON.parse(jsonStr);
-                if (parsed.username && Array.isArray(parsed.inventory)) {
-                    state = mergeSafeState(parsed);
-                    return true;
-                }
+                if (parsed.username && Array.isArray(parsed.inventory)) { state = mergeSafeState(parsed); return true; }
                 return false;
-            } catch (e) {
-                alert("Corrupted Save Code.");
-                return false;
-            }
+            } catch (e) { showToast("Corrupted save code.", true); return false; }
         }
 
         async function clearData() {
             if (confirm("Wipe all local data for this account?")) {
-                try {
-                    localStorage.removeItem(SAVE_KEY + state.username);
-                    localStorage.removeItem(LAST_USER_KEY);
-                } catch (e) {}
+                try { localStorage.removeItem(SAVE_KEY + state.username); localStorage.removeItem(LAST_USER_KEY); } catch (e) {}
                 await idbDelete('active_save');
                 await idbDelete('user_' + state.username);
                 location.reload();
@@ -1146,16 +1453,13 @@
                 }
                 document.getElementById('reward-user-name').innerText = state.username;
                 renderNewbieRewardsUI();
-
                 if (state.newbieDaysClaimed < 7) {
                     document.getElementById('rewards-overlay').style.display = 'flex';
-                    let btn = document.getElementById('btn-claim-rewards');
-                    btn.disabled = false;
-                    btn.innerText = "Claim Today's Supply";
                 } else {
                     state.diamonds += 500;
                     state.lastLoginDate = today;
                     saveData(); updateUI(); renderMissions();
+                    showToast("Daily Login Bonus: +500 💎");
                 }
             }
         }
@@ -1164,13 +1468,13 @@
             const grid = document.getElementById('newbie-rewards-grid');
             grid.innerHTML = '';
             NEWBIE_REWARDS.forEach(reward => {
-                let statusClass = state.newbieDaysClaimed >= reward.day ? 'claimed' : (state.newbieDaysClaimed + 1 === reward.day ? 'active' : '');
+                let status = state.newbieDaysClaimed >= reward.day ? 'claimed' : (state.newbieDaysClaimed + 1 === reward.day ? 'active' : '');
                 let icon = reward.day === 7 ? '👑' : (reward.type === 'diamonds' ? '💎' : '🎫');
                 grid.innerHTML += `
-                    <div class="reward-slot ${statusClass}">
-                        <div class="reward-day">Day ${reward.day}</div>
-                        <div class="reward-icon">${icon}</div>
-                        <div style="font-size: 0.6rem; color:#ccc;">${reward.label}</div>
+                    <div class="reward-slot ${status}">
+                        <div style="font-size:0.6rem; color:var(--muted); font-weight:700;">Day ${reward.day}</div>
+                        <div style="font-size:1.15rem; margin:2px 0;">${icon}</div>
+                        <div style="font-size:0.58rem; color:#fff; font-weight:700;">${reward.label}</div>
                     </div>
                 `;
             });
@@ -1178,101 +1482,69 @@
 
         function claimDailyRewards() {
             if (state.newbieDaysClaimed >= 7) return;
-            let currentReward = NEWBIE_REWARDS[state.newbieDaysClaimed];
-            let summary = "";
-
-            if (currentReward.type === 'diamonds') {
-                state.diamonds += currentReward.amount;
-                summary = `Claimed Day ${currentReward.day}: 💎 ${currentReward.amount.toLocaleString()}`;
+            let r = NEWBIE_REWARDS[state.newbieDaysClaimed];
+            if (r.type === 'diamonds') {
+                state.diamonds += r.amount;
+                showToast(`Day ${r.day}: +${r.amount.toLocaleString()} 💎!`);
             } else {
                 let rarity = Math.random() > 0.5 ? 'SSR' : 'SR';
                 let ovr = rarity === 'SSR' ? 95 + Math.floor(Math.random() * 5) : 90 + Math.floor(Math.random() * 5);
                 let pData = BALANGHAI_PRESETS[Math.floor(Math.random() * BALANGHAI_PRESETS.length)];
-                let p = { id: Math.random().toString(36).substr(2, 9), name: pData.name, role: pData.role, team: pData.team, ovr: ovr, rarity: rarity, title: "Event Supply" };
-                state.inventory.push(p);
-                summary = `Claimed Day ${currentReward.day}: [${rarity}] ${p.name} (${ovr} OVR)`;
+                state.inventory.push({ id: Math.random().toString(36).substr(2, 9), name: pData.name, role: pData.role, team: pData.team, ovr, rarity, title: "Event Supply" });
+                showToast(`Day ${r.day}: [${rarity}] ${pData.name} (${ovr})!`);
             }
-
             state.newbieDaysClaimed++;
             state.lastLoginDate = new Date().toDateString();
-            saveData(); updateUI(); renderMissions();
-            renderNewbieRewardsUI();
-            setTimeout(() => { alert(summary); closeRewards(); }, 200);
+            saveData(); updateUI(); renderMissions(); closeRewards();
         }
         function closeRewards() { document.getElementById('rewards-overlay').style.display = 'none'; }
 
-        /* ================= DAILY MISSIONS ================= */
-        function renderMissions() {
-            const container = document.getElementById('missions-container');
-            if (!container) return;
-            container.innerHTML = '';
-            const msns = [
-                { id: 'scout', title: 'Talent Scout', desc: 'Perform any Scout pull.', target: 1, reward: 500 },
-                { id: 'scrim', title: 'Arena Contender', desc: 'Play 1 Scrimmage match.', target: 1, reward: 500 },
-                { id: 'blocks', title: 'Dedicated Grinder', desc: 'Clear 10 lines in Grind.', target: 1, reward: 500 }
-            ];
-            msns.forEach(m => {
-                let current = state.missions[m.id] || 0;
-                let isClaimed = state.missions.claimed[m.id];
-                let btnHtml = isClaimed
-                    ? `<button disabled>Claimed</button>`
-                    : (current >= m.target
-                        ? `<button onclick="claimMission('${m.id}', ${m.reward})" class="btn-primary">💎${m.reward}</button>`
-                        : `<button disabled>${current}/${m.target}</button>`);
-
-                container.innerHTML += `
-                    <div class="mission-card">
-                        <div class="mission-info"><h4>${m.title}</h4><p>${m.desc}</p></div>
-                        <div>${btnHtml}</div>
-                    </div>
-                `;
-            });
-        }
-
-        function claimMission(id, reward) {
-            if (state.missions.claimed[id]) return;
-            state.missions.claimed[id] = true;
-            state.diamonds += reward;
-            saveData(); updateUI(); renderMissions();
-        }
-
-        /* ================= UI NAVIGATION ================= */
+        /* ================= NAVIGATION ================= */
         function updateUI() {
             document.getElementById('currency').innerText = state.diamonds.toLocaleString();
             document.getElementById('display-user').innerText = state.username;
+            document.getElementById('hud-initial').innerText = (state.username || 'R').charAt(0).toUpperCase();
             let total = 0, count = 0;
-            for (let r in state.mainFive) {
-                if (state.mainFive[r]) { total += state.mainFive[r].ovr; count++; }
-            }
+            for (let r in state.mainFive) { if (state.mainFive[r]) { total += state.mainFive[r].ovr; count++; } }
             document.getElementById('team-ovr').innerText = count === 5 ? Math.round(total / 5) : 0;
         }
 
         function showPage(pageId, btnEl) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
+            document.getElementById('page-' + pageId).classList.add('active');
             if (btnEl) {
                 document.querySelectorAll('#bottom-nav button').forEach(b => b.classList.remove('nav-active'));
                 btnEl.classList.add('nav-active');
             }
             if (pageId === 'roster') renderRoster();
-            if (pageId === 'missions') renderMissions();
-            if (pageId === 'tournament') renderTournament();
+            if (pageId === 'grind') renderMissions();
+            if (pageId === 'arena') renderTournament();
         }
 
-        /* ================= GACHA & RARITY CARDS ================= */
+        function switchSub(group, subId, btnEl) {
+            const page = document.getElementById('page-' + group);
+            page.querySelectorAll('.subview').forEach(v => v.classList.remove('active'));
+            document.getElementById(`sub-${group}-${subId}`).classList.add('active');
+            page.querySelectorAll('.seg-tabs button').forEach(b => b.classList.remove('seg-active'));
+            btnEl.classList.add('seg-active');
+        }
+
+        /* ================= FULL-ART GACHA & CARDS ================= */
         function drawGacha(times) {
             let cost = times === 10 ? 3000 : 300;
-            if (state.diamonds < cost) return alert("Insufficient Diamonds.");
+            if (state.diamonds < cost) return showToast("Not enough diamonds!", true);
             state.diamonds -= cost;
             state.missions.scout += 1;
 
             let html = '';
+            let gotSSR = false;
             for (let i = 0; i < times; i++) {
                 let isGuaranteed = (times === 10 && i === 9);
                 let roll = Math.random() * 100;
                 let rarity = isGuaranteed
                     ? (Math.random() > 0.5 ? 'SSR' : 'SR')
                     : (roll < 1 ? 'SSR' : roll < 15 ? 'SR' : roll < 50 ? 'R' : 'default');
+                if (rarity === 'SSR') gotSSR = true;
 
                 let ovr = rarity === 'SSR' ? 95 + Math.floor(Math.random() * 5) :
                           rarity === 'SR' ? 90 + Math.floor(Math.random() * 5) :
@@ -1282,32 +1554,39 @@
                 let pData = isPreset ? BALANGHAI_PRESETS[Math.floor(Math.random() * BALANGHAI_PRESETS.length)] :
                     { name: IGNS[Math.floor(Math.random() * IGNS.length)], role: ROLES[Math.floor(Math.random() * ROLES.length)], team: TEAMS[Math.floor(Math.random() * TEAMS.length)] };
 
-                let player = { id: Math.random().toString(36).substr(2, 9), name: pData.name, role: pData.role, team: pData.team, ovr: ovr, rarity: rarity, title: isGuaranteed ? "Star Player" : "Scouted" };
+                let player = { id: Math.random().toString(36).substr(2, 9), name: pData.name, role: pData.role, team: pData.team, ovr, rarity, title: isGuaranteed ? "Star Player" : "Scouted" };
                 state.inventory.push(player);
-                html += createCardHTML(player);
+                html += createCardHTML(player, true);
             }
             document.getElementById('gacha-output').innerHTML = html;
             saveData(); updateUI(); renderMissions();
+            if (gotSSR) showToast("★ SSR RECRUITED! ★");
         }
 
         function createCardHTML(p, isInteractive = false) {
             let click = isInteractive ? `onclick="openPlayerModal('${p.id}')"` : '';
-            let rarityClass = `rarity-${(p.rarity || 'default').toLowerCase()}`;
+            let r = (p.rarity || 'default').toLowerCase();
+            let rLabel = r === 'default' ? 'BASE' : r.toUpperCase();
+            let art = getCardArtSources(p);
+
             return `
-                <div class="player-card ${rarityClass}" ${click}>
-                    <div class="card-ovr">${p.ovr}</div>
-                    <div class="card-role">${p.role}</div>
-                    <div class="card-img-wrapper"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(p.name)}&backgroundColor=transparent" onerror="this.style.display='none'" alt="avatar"></div>
-                    <div>
+                <div class="player-card rarity-${r}" ${click}>
+                    <img class="card-art" src="${art.primary}" onerror="this.onerror=null; this.src='${art.fallback}';" alt="${p.name}">
+                    <div class="card-scrim"></div>
+                    <div class="card-top">
+                        <span class="card-ovr">${p.ovr}</span>
+                        <span class="card-role">${p.role}</span>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-rarity-tag">${rLabel}</div>
                         <div class="card-name">${p.name}</div>
                         <div class="card-team">${p.team}</div>
-                        <div class="card-title">"${p.title}"</div>
                     </div>
                 </div>
             `;
         }
 
-        /* ================= ROSTER ================= */
+        /* ================= ROSTER & AUTO-DISMANTLE (<90 OVR) ================= */
         let selectedPlayerId = null;
         function renderRoster() {
             ROLES.forEach(role => {
@@ -1323,24 +1602,50 @@
             reserves.forEach(p => resGrid.innerHTML += createCardHTML(p, true));
         }
 
+        function autoDismantleLowOVR() {
+            const equippedIds = new Set(Object.values(state.mainFive).filter(p => p).map(p => p.id));
+            let dismantledCount = 0;
+            let diamondsGained = 0;
+
+            state.inventory = state.inventory.filter(p => {
+                if (!equippedIds.has(p.id) && p.ovr < 90) {
+                    dismantledCount++;
+                    // Cheap diamond conversion for <90 OVR cards (15 for 80-84, 30 for 85-89)
+                    diamondsGained += p.ovr >= 85 ? 30 : 15;
+                    return false;
+                }
+                return true;
+            });
+
+            if (dismantledCount === 0) {
+                return showToast("No unequipped <90 OVR cards to dismantle.", true);
+            }
+
+            state.diamonds += diamondsGained;
+            saveData();
+            updateUI();
+            renderRoster();
+            showToast(`Dismantled ${dismantledCount} cards (<90) for +${diamondsGained} 💎`);
+        }
+
         function openPlayerModal(id) {
             selectedPlayerId = id;
             let p = state.inventory.find(x => x.id === id);
             if (!p) return;
-            document.getElementById('pam-card-preview').innerHTML = `<div style="width:110px;">${createCardHTML(p)}</div>`;
+            document.getElementById('pam-card-preview').innerHTML = createCardHTML(p);
             let isEquipped = Object.values(state.mainFive).find(x => x && x.id === id);
 
             let r = (p.rarity || 'default').toUpperCase();
-            let sellVal = r === 'SSR' ? 1500 : r === 'SR' ? 500 : r === 'R' ? 100 : 20;
+            let sellVal = r === 'SSR' ? 1500 : r === 'SR' ? 500 : p.ovr >= 85 ? 30 : 15;
             let sellBtn = document.getElementById('pam-sell-btn');
             sellBtn.innerText = `Sell (💎${sellVal})`;
 
             if (isEquipped) {
                 document.getElementById('pam-equip-section').style.display = 'none';
                 document.getElementById('pam-unequip-section').style.display = 'block';
-                sellBtn.style.opacity = 0.5; sellBtn.onclick = () => alert("Unequip before selling.");
+                sellBtn.style.opacity = 0.4; sellBtn.onclick = () => showToast("Unequip player first.", true);
             } else {
-                document.getElementById('pam-equip-section').style.display = 'flex';
+                document.getElementById('pam-equip-section').style.display = 'block';
                 document.getElementById('pam-unequip-section').style.display = 'none';
                 sellBtn.style.opacity = 1; sellBtn.onclick = () => sellPlayerAction(sellVal);
             }
@@ -1352,6 +1657,7 @@
             for (let r in state.mainFive) { if (state.mainFive[r] && state.mainFive[r].id === selectedPlayerId) state.mainFive[r] = null; }
             state.mainFive[role] = p;
             saveData(); updateUI(); renderRoster(); closePlayerModal();
+            showToast(`${p.name} assigned to ${role}`);
         }
         function unequipPlayer() {
             for (let r in state.mainFive) { if (state.mainFive[r] && state.mainFive[r].id === selectedPlayerId) state.mainFive[r] = null; }
@@ -1359,49 +1665,54 @@
         }
         function sellPlayerAction(val) {
             let idx = state.inventory.findIndex(p => p.id === selectedPlayerId);
-            if (idx > -1) { state.diamonds += val; state.inventory.splice(idx, 1); saveData(); updateUI(); renderRoster(); closePlayerModal(); }
+            if (idx > -1) {
+                state.diamonds += val; state.inventory.splice(idx, 1);
+                saveData(); updateUI(); renderRoster(); closePlayerModal();
+                showToast(`Sold for +${val} 💎`);
+            }
         }
         function closePlayerModal() { document.getElementById('player-action-overlay').style.display = 'none'; }
 
         function openCreatePlayer() { document.getElementById('create-player-overlay').style.display = 'flex'; }
         function closeCreatePlayer() { document.getElementById('create-player-overlay').style.display = 'none'; }
         function confirmCreatePlayer() {
-            if (state.diamonds < 1000) return alert("Not enough diamonds.");
+            if (state.diamonds < 1000) return showToast("Need 1,000 diamonds!", true);
             let name = document.getElementById('cp-name').value.trim();
-            if (!name) return alert("Enter a name.");
+            if (!name) return showToast("Enter a player name.", true);
             state.diamonds -= 1000;
             let role = document.getElementById('cp-role').value;
             let ovr = Math.floor(Math.random() * 16) + 80;
             let rarity = ovr >= 95 ? 'SSR' : ovr >= 90 ? 'SR' : ovr >= 85 ? 'R' : 'default';
-            state.inventory.push({ id: Math.random().toString(36).substr(2, 9), name: name, role: role, team: 'Custom Draft', ovr: ovr, rarity: rarity, title: 'Rising Star' });
+            state.inventory.push({ id: Math.random().toString(36).substr(2, 9), name, role, team: 'Custom Draft', ovr, rarity, title: 'Rising Star' });
+            document.getElementById('cp-name').value = '';
             saveData(); updateUI(); renderRoster(); closeCreatePlayer();
+            showToast(`Drafted ${name} (${ovr} OVR)!`);
         }
 
-        /* ================= SCRIMS & MINIMAP ================= */
+        /* ================= SCRIMS (MLBB 3-PHASE LOGIC + BO1/BO3/BO5 SERIES) ================= */
         const mapCanvas = document.getElementById('minimap');
         const ctx = mapCanvas.getContext('2d');
         let heatSpots = [];
+        let isScrimRunning = false;
 
         function drawMapBase() {
-            ctx.clearRect(0, 0, 150, 150);
-            ctx.strokeStyle = 'rgba(69, 162, 158, 0.2)'; ctx.lineWidth = 8;
-            ctx.beginPath(); ctx.moveTo(15, 135); ctx.lineTo(135, 15); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(15, 135); ctx.quadraticCurveTo(15, 15, 135, 15); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(15, 135); ctx.quadraticCurveTo(135, 135, 135, 15); ctx.stroke();
-            ctx.fillStyle = 'rgba(17, 68, 153, 0.9)'; ctx.fillRect(6, 126, 18, 18);
-            ctx.fillStyle = 'rgba(153, 17, 17, 0.9)'; ctx.fillRect(126, 6, 18, 18);
+            ctx.clearRect(0, 0, 132, 132);
+            ctx.strokeStyle = 'rgba(138, 0, 196, 0.32)'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.moveTo(13, 119); ctx.lineTo(119, 13); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(13, 119); ctx.quadraticCurveTo(13, 13, 119, 13); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(13, 119); ctx.quadraticCurveTo(119, 119, 119, 13); ctx.stroke();
+            ctx.fillStyle = '#8A00C4'; ctx.fillRect(5, 110, 16, 16);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(110, 5, 16, 16);
         }
-
         function pingMap(e) {
             let rect = mapCanvas.getBoundingClientRect();
-            heatSpots.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, color: 'rgba(255, 255, 255)', life: 1.0 });
+            heatSpots.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, color: 'rgba(213,122,255)', life: 1.0 });
         }
-
         function renderMapFrame() {
             drawMapBase();
             for (let i = heatSpots.length - 1; i >= 0; i--) {
                 let h = heatSpots[i];
-                ctx.beginPath(); ctx.arc(h.x, h.y, 12, 0, Math.PI * 2);
+                ctx.beginPath(); ctx.arc(h.x, h.y, 10, 0, Math.PI * 2);
                 ctx.fillStyle = h.color.replace(')', `, ${h.life})`); ctx.fill();
                 h.life -= 0.03; if (h.life <= 0) heatSpots.splice(i, 1);
             }
@@ -1409,209 +1720,327 @@
         }
         renderMapFrame();
 
-        const mlbbGood = [
-            "FIRST BLOOD! [Mid] combos the enemy laner.",
-            "[Jungle] secures the Turtle with a clutch Retribution!",
-            "[Gold] melts the enemy Tier 1 Turret.",
-            "[EXP] wins the 1v1 duel top lane.",
-            "LORD SECURED! [Jungle] takes the Enhanced Lord.",
-            "SAVAGE! [Gold] wipes the enemy squad!",
-            "[Roam] lands a 4-man set for a clean wipe!"
+        // MLBB Phase-Specific Match Logs (Early Game, Mid Game, Late Game)
+        const mlbbEarlyGood = [
+            "[EARLY • 02:10] [Jungle] hits Lv.4 first and wins the Retri battle for the 1st Turtle!",
+            "[EARLY • 03:20] Clean 3-man rotation! [Roam] & [Mid] gank Gold Lane to give [Gold] FIRST BLOOD!",
+            "[EARLY • 04:15] [EXP] forces the enemy laner's Flicker and secures outer turret Gold Shield plating.",
+            "[EARLY • 04:45] [Jungle] and [Roam] invade the enemy Purple Buff, delaying the enemy core's spike."
         ];
-        const mlbbBad = [
-            "Turtle stolen! Enemy Jungler wins the Retri battle.",
-            "Disaster at Lord pit. Enemy wipes your squad.",
-            "Ambush! [Mid] and [Roam] caught face-checking.",
-            "First Blood given. [EXP] punished by a gank.",
-            "Your Gold Lane Tier 2 Turret has fallen.",
-            "[Jungle] invaded early, losing both buffs."
+        const mlbbEarlyBad = [
+            "[EARLY • 02:15] Enemy Jungler out-smites [Jungle] at the 1st Turtle pit—enemy snowballs early gold.",
+            "[EARLY • 03:35] Overextended in lane! [Gold] gets caught in a 4-man dive, giving away First Blood.",
+            "[EARLY • 04:10] [Mid] loses mid wave priority, letting the enemy Roamer invade [Jungle]'s red buff.",
+            "[EARLY • 04:50] [EXP] gets solo-killed before Turtle spawn, losing early lane pressure."
         ];
+
+        const mlbbMidGood = [
+            "[MID • 07:15] [Mid] bursts the enemy Marksman with a full combo, taking down the Mid Tier 1 Turret!",
+            "[MID • 08:30] Lord Dance! [Roam] lands a 4-man set—[Jungle] secures the 8-minute Lord!",
+            "[MID • 09:50] [Gold] finishes their 2nd core item and melts Top Tier 2 Turret with Lord wave pressure.",
+            "[MID • 11:10] Smart macro! [EXP] split-pushes bottom lane while [Jungle] locks down enemy jungle vision."
+        ];
+        const mlbbMidBad = [
+            "[MID • 07:40] [Roam] and [Mid] get ambushed in the river bush without vision—2 members down!",
+            "[MID • 08:55] Contested Lord goes wrong! Enemy Jungler steals the Lord and wipes your backline.",
+            "[MID • 10:20] Enemy split-push collapses your Mid Tier 2 Turret; jungle vision is choked.",
+            "[MID • 11:30] [Gold] gets picked off by the enemy Assassin before completing their defensive item."
+        ];
+
+        const mlbbLateGood = [
+            "[LATE • 14:15] 12-Min Enhanced Lord! [Roam] zones the enemy Jungler off the pit while [Jungle] secures Lord!",
+            "[LATE • 15:45] High-ground siege! [Gold] pops Wind of Nature at full build and scores a MANIAC!",
+            "[LATE • 16:50] [EXP] flanks the enemy backline in the final clash, popping Immortality for a WIPEOUT!",
+            "[LATE • 18:10] Evolved Lord marches mid! [Mid] and [Gold] shred the Crystal for a clinical finish!"
+        ];
+        const mlbbLateBad = [
+            "[LATE • 14:30] Crucial pick-off! [Gold] gets caught without Flicker—40-second death timer!",
+            "[LATE • 16:05] Enemy secures the Enhanced Lord and cracks your Mid & Bottom Inhibitor Turrets!",
+            "[LATE • 17:25] Failed high-ground defense! Enemy tank dives the fountain and wipes your squad.",
+            "[LATE • 18:40] Backdoor play! Enemy EXP laner sneaks into your base during the Lord standoff!"
+        ];
+
+        function formatLogLine(template) {
+            let text = template;
+            for (let r in state.mainFive) {
+                text = text.split(`[${r}]`).join(`<b style="color:#fff;">${state.mainFive[r].name}</b>`);
+            }
+            return text;
+        }
+
+        function updateSeriesBoard(myWins, enemyWins, bestOf, label) {
+            const sb = document.getElementById('series-board');
+            if (!sb) return;
+            sb.innerHTML = `
+                <span style="color:var(--accent-text);">YOUR TEAM ${myWins}</span>
+                <span style="color:var(--muted);">${label} • BO${bestOf}</span>
+                <span style="color:#fff;">${enemyWins} ENEMY</span>
+            `;
+        }
 
         async function startScrim() {
+            if (isScrimRunning) return;
+
             let equipped = 0, teamTotalOvr = 0;
             for (let r in state.mainFive) { if (state.mainFive[r]) { equipped++; teamTotalOvr += state.mainFive[r].ovr; } }
-            if (equipped < 5) return alert("Assign a full Main Five in Roster first!");
+            if (equipped < 5) return showToast("Equip a full Main Five in Roster first!", true);
 
-            let myOvr = Math.round(teamTotalOvr / 5);
-            let enemyOvr = parseInt(document.getElementById('enemy-select').value);
-            state.missions.scrim += 1; saveData(); renderMissions();
+            isScrimRunning = true;
+            const playBtn = document.getElementById('btn-start-scrim');
+            const enemySel = document.getElementById('enemy-select');
+            const seriesSel = document.getElementById('series-select');
+            playBtn.disabled = true;
+            enemySel.disabled = true;
+            seriesSel.disabled = true;
 
-            let log = document.getElementById('match-log');
-            log.innerHTML = `<div style="color:#888;">[SYSTEM] Entering Land of Dawn (OVR ${myOvr} vs ${enemyOvr})</div>`;
+            const myOvr = Math.round(teamTotalOvr / 5);
+            const enemyOvr = parseInt(enemySel.value);
+            const bestOf = parseInt(seriesSel.value);
+            const winsNeeded = Math.ceil(bestOf / 2);
 
-            let score = 0;
-            for (let i = 0; i < 6; i++) {
-                await new Promise(r => setTimeout(r, 900));
-                let isAdv = (myOvr + Math.random() * 25) > (enemyOvr + Math.random() * 25);
-                let pool = isAdv ? mlbbGood : mlbbBad;
-                let text = pool[Math.floor(Math.random() * pool.length)];
-                for (let r in state.mainFive) {
-                    text = text.split(`[${r}]`).join(`<span style="color:#fff;">${state.mainFive[r].name}</span>`);
-                }
-                heatSpots.push({ x: isAdv ? 80 + Math.random() * 50 : 20 + Math.random() * 50, y: isAdv ? 20 + Math.random() * 50 : 80 + Math.random() * 50, color: isAdv ? 'rgba(50,205,50)' : 'rgba(255,42,42)', life: 1.0 });
-                score += isAdv ? 1 : -1;
-                log.innerHTML += `<div class="log-entry ${isAdv ? 'log-good' : 'log-bad'}">> ${text}</div>`;
+            let myWins = 0;
+            let enemyWins = 0;
+            let gameNum = 1;
+
+            const log = document.getElementById('match-log');
+            log.innerHTML = `<div style="color:var(--muted);">[SYSTEM] Land of Dawn • Bo${bestOf} Series (OVR ${myOvr} vs ${enemyOvr})</div>`;
+            updateSeriesBoard(myWins, enemyWins, bestOf, 'GAME 1');
+
+            const phases = [
+                { good: mlbbEarlyGood, bad: mlbbEarlyBad },
+                { good: mlbbMidGood, bad: mlbbMidBad },
+                { good: mlbbLateGood, bad: mlbbLateBad }
+            ];
+
+            while (myWins < winsNeeded && enemyWins < winsNeeded) {
+                log.innerHTML += `<div class="log-phase-header">━━ GAME ${gameNum} (Series: ${myWins} - ${enemyWins}) ━━</div>`;
                 log.scrollTop = log.scrollHeight;
+
+                let myPhaseWins = 0;
+
+                // Up to 3 chances (Early Game, Mid Game, Late Game) to win the match
+                for (let p = 0; p < 3; p++) {
+                    await new Promise(r => setTimeout(r, 700));
+                    let isAdv = (myOvr + Math.random() * 22) > (enemyOvr + Math.random() * 22);
+                    let pool = isAdv ? phases[p].good : phases[p].bad;
+                    let text = formatLogLine(pool[Math.floor(Math.random() * pool.length)]);
+
+                    heatSpots.push({
+                        x: isAdv ? 72 + Math.random() * 44 : 16 + Math.random() * 44,
+                        y: isAdv ? 16 + Math.random() * 44 : 72 + Math.random() * 44,
+                        color: isAdv ? 'rgba(181,56,235)' : 'rgba(255,71,87)',
+                        life: 1.0
+                    });
+
+                    if (isAdv) myPhaseWins++;
+                    log.innerHTML += `<div class="log-entry ${isAdv ? 'log-good' : 'log-bad'}">> ${text}</div>`;
+                    log.scrollTop = log.scrollHeight;
+                }
+
+                await new Promise(r => setTimeout(r, 500));
+                if (myPhaseWins >= 2) {
+                    myWins++;
+                    log.innerHTML += `<div class="log-entry log-good">★ GAME ${gameNum} VICTORY! (${myPhaseWins}-1 Phases) • Crystal Destroyed</div>`;
+                    heatSpots.push({ x: 118, y: 14, color: 'rgba(181,56,235)', life: 1.5 });
+                } else {
+                    enemyWins++;
+                    log.innerHTML += `<div class="log-entry log-bad">✖ GAME ${gameNum} DEFEAT! (${myPhaseWins}-${3 - myPhaseWins} Phases) • Base Fallen</div>`;
+                    heatSpots.push({ x: 14, y: 118, color: 'rgba(255,71,87)', life: 1.5 });
+                }
+                log.scrollTop = log.scrollHeight;
+                gameNum++;
+                updateSeriesBoard(myWins, enemyWins, bestOf, (myWins < winsNeeded && enemyWins < winsNeeded) ? `GAME ${gameNum}` : 'FINAL');
             }
 
-            if (score > 0) {
-                log.innerHTML += `<div class="log-entry log-good">> VICTORY! Enemy Base Destroyed (+50 💎)</div>`;
-                heatSpots.push({ x: 135, y: 15, color: 'rgba(102, 252, 241)', life: 2.0 });
-                state.diamonds += 50;
+            state.missions.scrim += 1;
+            renderMissions();
+
+            const reward = bestOf === 5 ? 300 : bestOf === 3 ? 150 : 50;
+            if (myWins > enemyWins) {
+                state.diamonds += reward;
+                log.innerHTML += `<div class="log-entry log-good">🏆 SERIES VICTORY (${myWins}-${enemyWins})! +${reward} 💎</div>`;
+                showToast(`Bo${bestOf} Series Won (${myWins}-${enemyWins})! +${reward} 💎`);
             } else {
-                log.innerHTML += `<div class="log-entry log-bad">> DEFEAT! Your Base Destroyed.</div>`;
-                heatSpots.push({ x: 15, y: 135, color: 'rgba(255, 42, 42)', life: 2.0 });
+                log.innerHTML += `<div class="log-entry log-bad">💀 SERIES DEFEAT (${myWins}-${enemyWins}).</div>`;
+                showToast(`Bo${bestOf} Series Lost (${myWins}-${enemyWins}).`, true);
             }
             log.scrollTop = log.scrollHeight;
-            saveData(); updateUI();
+
+            saveData();
+            updateUI();
+
+            isScrimRunning = false;
+            playBtn.disabled = false;
+            enemySel.disabled = false;
+            seriesSel.disabled = false;
         }
 
         /* ================= TOURNAMENT ================= */
         function generateTournament() {
             let myOvr = parseInt(document.getElementById('team-ovr').innerText);
-            if (myOvr === 0) return alert("Equip your Main Five first!");
+            if (myOvr === 0) return showToast("Equip your Main Five first!", true);
             let participants = [{ name: 'Your Team', ovr: myOvr, isPlayer: true }];
             TEAMS.slice().sort(() => 0.5 - Math.random()).slice(0, 7).forEach(t => participants.push({ name: t, ovr: 85 + Math.floor(Math.random() * 12), isPlayer: false }));
             participants.sort(() => 0.5 - Math.random());
             state.tournament = { status: 'Quarter-Finals', matches: [[participants[0], participants[1]], [participants[2], participants[3]], [participants[4], participants[5]], [participants[6], participants[7]]] };
             saveData(); renderTournament();
         }
-
         function renderTournament() {
             if (!state.tournament) return;
             document.getElementById('tourney-status').innerText = state.tournament.status;
             let html = '';
             state.tournament.matches.forEach((m, i) => {
-                html += `<div style="background:#0d0e14; padding:8px; border-radius:6px; border:1px solid #2a2a35; margin-bottom:6px; font-size:0.75rem;">Match ${i + 1}: <b style="color:var(--highlight)">${m[0].name}</b> vs <b style="color:var(--highlight)">${m[1].name}</b></div>`;
+                html += `<div class="list-card"><div><h4>Match ${i + 1}</h4><p><b style="color:var(--accent-text)">${m[0].name}</b> vs <b style="color:#fff">${m[1].name}</b></p></div></div>`;
             });
             document.getElementById('bracket-display').innerHTML = html;
         }
-
         function playTournamentRound() {
             if (!state.tournament || state.tournament.status === 'Champion Crowned' || state.tournament.status === 'Eliminated') return;
-            let nextWinners = state.tournament.matches.map(m => (m[0].ovr + Math.random() * 20 > m[1].ovr + Math.random() * 20) ? m[0] : m[1]);
-            if (!nextWinners.find(t => t.isPlayer)) {
+            let next = state.tournament.matches.map(m => (m[0].ovr + Math.random() * 20 > m[1].ovr + Math.random() * 20) ? m[0] : m[1]);
+            if (!next.find(t => t.isPlayer)) {
                 state.tournament.status = 'Eliminated'; document.getElementById('tourney-status').innerText = "Eliminated";
-                saveData();
-                return alert("Your team was eliminated.");
+                saveData(); return showToast("Eliminated from the Cup.", true);
             }
-            if (nextWinners.length === 4) state.tournament.matches = [[nextWinners[0], nextWinners[1]], [nextWinners[2], nextWinners[3]]];
-            if (nextWinners.length === 2) state.tournament.matches = [[nextWinners[0], nextWinners[1]]];
-            if (nextWinners.length === 1) {
+            if (next.length === 4) state.tournament.matches = [[next[0], next[1]], [next[2], next[3]]];
+            if (next.length === 2) state.tournament.matches = [[next[0], next[1]]];
+            if (next.length === 1) {
                 state.tournament.status = 'Champion Crowned';
-                if (nextWinners[0].isPlayer) { alert("🏆 CHAMPION! +10,000 Diamonds!"); state.diamonds += 10000; updateUI(); }
-                document.getElementById('bracket-display').innerHTML = `<h3 style="text-align:center; margin-top:20px;">🏆 ${nextWinners[0].name} 🏆</h3>`;
+                if (next[0].isPlayer) { state.diamonds += 10000; updateUI(); showToast("🏆 CHAMPION! +10,000 💎!"); }
+                document.getElementById('bracket-display').innerHTML = `<div style="text-align:center; padding:30px 10px; font-size:1.1rem; font-weight:900; color:var(--ssr);">🏆 ${next[0].name} 🏆</div>`;
                 saveData(); return;
             }
-            state.tournament.status = nextWinners.length === 4 ? 'Semi-Finals' : 'Grand Finals';
+            state.tournament.status = next.length === 4 ? 'Semi-Finals' : 'Grand Finals';
             saveData(); renderTournament();
         }
 
         /* ================= PREDICTOR ================= */
         const P_TEAMS = ['Blacklist Intl', 'ECHO', 'AP Bren', 'ONIC PH', 'RSG PH', 'Falcon', 'RRQ Hoshi', 'Geek Fam'];
         function generatePredictions() {
-            let container = document.getElementById('prediction-matches');
-            if (!container) return;
-            container.innerHTML = '';
+            let c = document.getElementById('prediction-matches');
+            if (!c) return;
+            c.innerHTML = '';
             for (let i = 0; i < 3; i++) {
                 let t1 = P_TEAMS[Math.floor(Math.random() * P_TEAMS.length)];
                 let t2 = P_TEAMS[Math.floor(Math.random() * P_TEAMS.length)];
                 while (t1 === t2) t2 = P_TEAMS[Math.floor(Math.random() * P_TEAMS.length)];
                 let id = 'pred_' + i;
-                container.innerHTML += `
-                    <div class="bet-card" id="${id}-card">
-                        <div style="font-size:0.8rem; font-weight:bold; color:#fff;">${t1} vs ${t2}</div>
-                        <div class="bet-row">
-                            <select id="${id}-choice" style="flex:1;"><option value="1">${t1}</option><option value="2">${t2}</option></select>
-                            <input type="number" id="${id}-wager" placeholder="💎 Wager" style="width:80px;">
-                            <button onclick="placeBet('${id}', '${t1}', '${t2}')" class="btn-primary">Bet</button>
+                c.innerHTML += `
+                    <div class="list-card" id="${id}-card" style="flex-direction:column; align-items:stretch;">
+                        <div style="font-size:0.78rem; font-weight:800; color:#fff;">${t1} vs ${t2}</div>
+                        <div style="display:flex; gap:5px; align-items:center;">
+                            <select id="${id}-choice" style="flex:1; margin:0; padding:6px; font-size:0.7rem;"><option value="1">${t1}</option><option value="2">${t2}</option></select>
+                            <input type="number" id="${id}-wager" placeholder="💎" style="width:74px; margin:0; padding:6px; font-size:0.7rem;">
+                            <button onclick="placeBet('${id}', '${t1}', '${t2}')" class="btn-sm btn-primary">Bet</button>
                         </div>
                     </div>
                 `;
             }
         }
-
         function placeBet(id, t1, t2) {
             let wager = parseInt(document.getElementById(`${id}-wager`).value);
-            if (!wager || wager <= 0 || wager > state.diamonds) return alert("Invalid Wager.");
+            if (!wager || wager <= 0 || wager > state.diamonds) return showToast("Invalid wager.", true);
             state.diamonds -= wager; updateUI(); saveData();
-            let chosenTeam = document.getElementById(`${id}-choice`).value === "1" ? t1 : t2;
-            document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.75rem; color:#aaa;">Simulating... 💎${wager} on ${chosenTeam}</div>`;
+            let pick = document.getElementById(`${id}-choice`).value === "1" ? t1 : t2;
+            document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.74rem; color:var(--muted);">Simulating 💎${wager} on ${pick}...</div>`;
             setTimeout(() => {
                 if (Math.random() > 0.5) {
                     state.diamonds += wager * 2;
-                    document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.75rem; color:var(--default-glow);">✅ Won 💎${(wager * 2).toLocaleString()}!</div>`;
+                    document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.75rem; color:var(--success); font-weight:700;">✅ Won 💎${(wager * 2).toLocaleString()}!</div>`;
                 } else {
-                    document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.75rem; color:var(--danger);">❌ Lost wager.</div>`;
+                    document.getElementById(`${id}-card`).innerHTML = `<div style="font-size:0.75rem; color:var(--danger); font-weight:700;">❌ Prediction missed.</div>`;
                 }
                 saveData(); updateUI();
-            }, 1500);
+            }, 1300);
         }
 
-        /* ================= BLOCK GAME / TETRIS ================= */
+        /* ================= MISSIONS ================= */
+        function renderMissions() {
+            const c = document.getElementById('missions-container');
+            if (!c) return;
+            c.innerHTML = '';
+            const msns = [
+                { id: 'scout', title: 'Talent Scout', desc: 'Perform any Scout pull.', target: 1, reward: 500 },
+                { id: 'scrim', title: 'Arena Contender', desc: 'Play 1 Scrimmage series.', target: 1, reward: 500 },
+                { id: 'blocks', title: 'Dedicated Grinder', desc: 'Clear 10 lines in Block Grind.', target: 1, reward: 500 }
+            ];
+            msns.forEach(m => {
+                let cur = state.missions[m.id] || 0;
+                let claimed = state.missions.claimed[m.id];
+                let btn = claimed ? `<button class="btn-sm" disabled>Done</button>` :
+                    (cur >= m.target ? `<button class="btn-sm btn-primary" onclick="claimMission('${m.id}', ${m.reward})">💎${m.reward}</button>` :
+                    `<button class="btn-sm" disabled>${cur}/${m.target}</button>`);
+                c.innerHTML += `<div class="list-card"><div><h4>${m.title}</h4><p>${m.desc}</p></div>${btn}</div>`;
+            });
+        }
+        function claimMission(id, reward) {
+            if (state.missions.claimed[id]) return;
+            state.missions.claimed[id] = true;
+            state.diamonds += reward;
+            saveData(); updateUI(); renderMissions();
+            showToast(`Claimed +${reward} 💎!`);
+        }
+
+        /* ================= BLOCK GRIND (TETRIS) ================= */
         const tcvs = document.getElementById('tetris-canvas');
         const tctx = tcvs.getContext('2d');
         const ROWS = 20, COLS = 10, SQ = 20;
         let board = [], piece, dropStart, tetrisLines = 0, tetrisScore = 0, tReqAnim = null;
-        const PIECES = [[[[1, 1, 1, 1]], "#00ffff"], [[[1, 1], [1, 1]], "#ffff00"], [[[0, 1, 0], [1, 1, 1]], "#a855f7"], [[[1, 1, 0], [0, 1, 1]], "#ef4444"], [[[0, 1, 1], [1, 1, 0]], "#22c55e"]];
+        const PIECES = [[[[1,1,1,1]], "#8A00C4"], [[[1,1],[1,1]], "#ffd700"], [[[0,1,0],[1,1,1]], "#c084fc"], [[[1,1,0],[0,1,1]], "#ff4757"], [[[0,1,1],[1,1,0]], "#2ed573"]];
 
-        function drawSquare(x, y, color) { tctx.fillStyle = color; tctx.fillRect(x * SQ, y * SQ, SQ, SQ); tctx.strokeStyle = "#111"; tctx.strokeRect(x * SQ, y * SQ, SQ, SQ); }
-        function tInitBoard() { for (let r = 0; r < ROWS; r++) { board[r] = []; for (let c = 0; c < COLS; c++) board[r][c] = "#050505"; } }
+        function drawSquare(x, y, color) { tctx.fillStyle = color; tctx.fillRect(x * SQ, y * SQ, SQ, SQ); tctx.strokeStyle = "#0b0d14"; tctx.strokeRect(x * SQ, y * SQ, SQ, SQ); }
+        function tInitBoard() { for (let r = 0; r < ROWS; r++) { board[r] = Array(COLS).fill("#05060a"); } }
         function tDrawBoard() { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) drawSquare(c, r, board[r][c]); }
         function tRandomPiece() { let r = Math.floor(Math.random() * PIECES.length); return { shape: PIECES[r][0], color: PIECES[r][1], x: 3, y: -2 }; }
         function tDrawPiece(p) { for (let r = 0; r < p.shape.length; r++) for (let c = 0; c < p.shape[r].length; c++) if (p.shape[r][c]) drawSquare(p.x + c, p.y + r, p.color); }
-        function tUndrawPiece(p) { for (let r = 0; r < p.shape.length; r++) for (let c = 0; c < p.shape[r].length; c++) if (p.shape[r][c] && p.y + r >= 0) drawSquare(p.x + c, p.y + r, "#050505"); }
-
+        function tUndrawPiece(p) { for (let r = 0; r < p.shape.length; r++) for (let c = 0; c < p.shape[r].length; c++) if (p.shape[r][c] && p.y + r >= 0) drawSquare(p.x + c, p.y + r, "#05060a"); }
         function tCollision(x, y, p) {
             for (let r = 0; r < p.shape.length; r++) for (let c = 0; c < p.shape[r].length; c++) {
                 if (!p.shape[r][c]) continue;
                 let nx = p.x + c + x, ny = p.y + r + y;
                 if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
-                if (ny >= 0 && board[ny][nx] !== "#050505") return true;
+                if (ny >= 0 && board[ny][nx] !== "#05060a") return true;
             } return false;
         }
         function tMove(dir) { if (!piece) return; tUndrawPiece(piece); if (!tCollision(dir, 0, piece)) piece.x += dir; tDrawPiece(piece); }
         function tRotate() {
-            if (!piece) return; let nextShape = [];
-            for (let c = 0; c < piece.shape[0].length; c++) { nextShape[c] = []; for (let r = 0; r < piece.shape.length; r++) nextShape[c][r] = piece.shape[piece.shape.length - 1 - r][c]; }
-            let backup = piece.shape; tUndrawPiece(piece); piece.shape = nextShape;
-            if (tCollision(0, 0, piece)) piece.shape = backup; tDrawPiece(piece);
+            if (!piece) return; let next = [];
+            for (let c = 0; c < piece.shape[0].length; c++) { next[c] = []; for (let r = 0; r < piece.shape.length; r++) next[c][r] = piece.shape[piece.shape.length - 1 - r][c]; }
+            let bak = piece.shape; tUndrawPiece(piece); piece.shape = next;
+            if (tCollision(0, 0, piece)) piece.shape = bak; tDrawPiece(piece);
         }
-        function tDrop() { if (!piece) return; tUndrawPiece(piece); if (!tCollision(0, 1, piece)) { piece.y++; } else { tLockPiece(); piece = tRandomPiece(); } tDrawPiece(piece); dropStart = Date.now(); }
-
+        function tDrop() { if (!piece) return; tUndrawPiece(piece); if (!tCollision(0, 1, piece)) piece.y++; else { tLockPiece(); piece = tRandomPiece(); } tDrawPiece(piece); dropStart = Date.now(); }
         function tLockPiece() {
             for (let r = 0; r < piece.shape.length; r++) for (let c = 0; c < piece.shape[r].length; c++) {
                 if (!piece.shape[r][c]) continue;
-                if (piece.y + r < 0) { alert("Game Over!"); startTetris(); return; }
+                if (piece.y + r < 0) { showToast("Game Over! Restarting...", true); startTetris(); return; }
                 board[piece.y + r][piece.x + c] = piece.color;
             }
-            let linesCleared = 0;
+            let cleared = 0;
             for (let r = 0; r < ROWS; r++) {
-                if (board[r].every(cell => cell !== "#050505")) {
-                    linesCleared++; tetrisLines++; tetrisScore += 10;
-                    board.splice(r, 1);
-                    board.unshift(Array(COLS).fill("#050505"));
+                if (board[r].every(cell => cell !== "#05060a")) {
+                    cleared++; tetrisLines++; tetrisScore += 10;
+                    board.splice(r, 1); board.unshift(Array(COLS).fill("#05060a"));
                 }
             }
-            if (linesCleared > 0) {
-                state.missions.blocks += linesCleared;
-                let rewards = Math.floor(state.missions.blocks / 10);
-                if (rewards > 0) {
-                    state.diamonds += rewards * 100;
-                    state.missions.blocks %= 10;
-                }
+            if (cleared > 0) {
+                state.missions.blocks += cleared;
+                let rew = Math.floor(state.missions.blocks / 10);
+                if (rew > 0) { state.diamonds += rew * 100; state.missions.blocks %= 10; showToast(`Grind Bonus: +${rew * 100} 💎!`); }
                 saveData(); updateUI(); renderMissions();
             }
             tDrawBoard();
             document.getElementById('tetris-score').innerText = tetrisScore;
             document.getElementById('tetris-lines').innerText = tetrisLines;
         }
-
-        function tUpdate() { if (document.getElementById('minigame').classList.contains('active') && Date.now() - dropStart > 800) tDrop(); tReqAnim = requestAnimationFrame(tUpdate); }
+        function tUpdate() {
+            const active = document.getElementById('page-grind').classList.contains('active') && document.getElementById('sub-grind-blocks').classList.contains('active');
+            if (active && piece && Date.now() - dropStart > 800) tDrop();
+            tReqAnim = requestAnimationFrame(tUpdate);
+        }
         function startTetris() { tInitBoard(); tDrawBoard(); tetrisLines = 0; tetrisScore = 0; document.getElementById('tetris-score').innerText = 0; document.getElementById('tetris-lines').innerText = 0; piece = tRandomPiece(); tDrawPiece(piece); dropStart = Date.now(); if (!tReqAnim) tUpdate(); }
 
         document.addEventListener('keydown', e => {
-            if (document.getElementById('minigame').classList.contains('active')) {
+            if (document.getElementById('page-grind').classList.contains('active')) {
                 if (e.code === 'ArrowLeft') tMove(-1);
                 if (e.code === 'ArrowRight') tMove(1);
                 if (e.code === 'ArrowDown') tDrop();
@@ -1619,7 +2048,6 @@
             }
         });
 
-        // Boot App & Auto-Resume Session
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
